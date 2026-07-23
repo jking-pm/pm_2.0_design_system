@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#222}canvas{display:block;width:100%;margin-bottom:4px}</style></head><body>
+<div id="status" style="color:#fff;font:14px monospace;padding:4px">loading…</div>
+<div id="pages"></div>
+<script type="module">
+import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs';
+const doc = await pdfjs.getDocument('../uploads/PM_Houston_July29_Deck_Draft.pdf').promise;
+window.renderPage = async (n, scale=0.5) => {
+  const page = await doc.getPage(n);
+  const vp = page.getViewport({scale});
+  const c = document.createElement('canvas');
+  c.width = vp.width; c.height = vp.height;
+  await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+  const el = document.getElementById('pages');
+  el.innerHTML = ''; el.appendChild(c);
+  document.getElementById('status').textContent = 'page ' + n + ' done';
+  return 'done';
+};
+window.renderGrid = async (nums, scale=0.35) => {
+  const el = document.getElementById('pages');
+  el.innerHTML = '';
+  el.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:4px';
+  for (const n of nums) {
+    const page = await doc.getPage(n);
+    const vp = page.getViewport({scale});
+    const c = document.createElement('canvas');
+    c.width = vp.width; c.height = vp.height;
+    await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+    el.appendChild(c);
+  }
+  document.getElementById('status').textContent = 'grid done: ' + nums.join(',');
+  return 'done';
+};
+document.getElementById('status').textContent = 'ready, ' + doc.numPages + ' pages';
+</script></body></html>

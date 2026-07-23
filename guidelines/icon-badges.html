@@ -1,0 +1,18 @@
+<!-- @dsCard group="Components" viewport="700x160" subtitle="Circular icon badge — color maps to function (green/teal/blue)" name="Icon Badges" -->
+<link rel="stylesheet" href="../styles.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<div style="background:var(--pm2-d-bg);padding:26px 20px;display:flex;gap:28px;font-family:var(--pm2-font-body);align-items:center">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+    <div style="width:64px;height:64px;border-radius:999px;background:#0d1712;border:2px solid var(--pm2-green);box-shadow:var(--pm2-shadow-glow-green);display:flex;align-items:center;justify-content:center;color:#58f094"><i data-lucide="eye" width="28" height="28" stroke-width="1.8"></i></div>
+    <span style="font-size:11px;color:var(--pm2-d-muted)">AI / monitoring</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+    <div style="width:64px;height:64px;border-radius:999px;background:#0d1712;border:2px solid var(--pm2-teal);box-shadow:var(--pm2-shadow-glow-teal);display:flex;align-items:center;justify-content:center;color:#4fd8cf"><i data-lucide="database" width="28" height="28" stroke-width="1.8"></i></div>
+    <span style="font-size:11px;color:var(--pm2-d-muted)">data infra</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+    <div style="width:64px;height:64px;border-radius:999px;background:#0d1216;border:2px solid var(--pm2-blue);box-shadow:var(--pm2-shadow-glow-blue);display:flex;align-items:center;justify-content:center;color:#8cc6ff"><i data-lucide="sliders-horizontal" width="28" height="28" stroke-width="1.8"></i></div>
+    <span style="font-size:11px;color:var(--pm2-d-muted)">controls</span>
+  </div>
+</div>
+<script>window.addEventListener('load',()=>lucide.createIcons());</script>

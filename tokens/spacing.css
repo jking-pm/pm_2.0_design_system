@@ -1,0 +1,57 @@
+/* PM 2.0 — Spacing, radii, and slide-frame tokens. */
+:root {
+  --pm2-sp-1: 8px;
+  --pm2-sp-2: 16px;
+  --pm2-sp-3: 24px;
+  --pm2-sp-4: 28px;
+  --pm2-sp-5: 36px;
+  --pm2-sp-6: 48px;
+  --pm2-sp-7: 56px;
+  --pm2-sp-8: 96px;
+
+  --pm2-r-sm: 8px;
+  --pm2-r-md: 12px;
+  --pm2-r-lg: 16px;   /* cards, panels, image frames */
+  --pm2-r-pill: 999px; /* chips */
+
+  /* Standard 1920x1080 slide frame padding */
+  --pm2-pad-x: 120px;
+  --pm2-pad-top: 92px;
+  --pm2-pad-bottom: 88px;
+}
+
+.pm2-card {
+  background: #fff;
+  border: 1px solid var(--pm2-border);
+  border-radius: var(--pm2-r-lg);
+  box-shadow: var(--pm2-shadow-card);
+  padding: 40px 36px;
+}
+.pm2-card--dark {
+  background: var(--pm2-d-panel);
+  border: 1px solid var(--pm2-d-line);
+  border-radius: var(--pm2-r-lg);
+  padding: 40px 36px;
+}
+.pm2-card--tint {
+  background: var(--pm2-tint);
+  border: 1px solid var(--pm2-border);
+  border-radius: var(--pm2-r-lg);
+}
+
+.pm2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--pm2-d-panel-strong);
+  border: 1px solid var(--pm2-d-line-strong);
+  border-radius: var(--pm2-r-pill);
+  padding: 20px 36px;
+}
+.pm2-chip-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pm2-green-bright);
+  flex-shrink: 0;
+}

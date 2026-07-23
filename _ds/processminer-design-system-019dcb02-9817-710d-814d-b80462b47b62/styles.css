@@ -1,0 +1,4 @@
+/* ProcessMiner Design System — root stylesheet entry point.
+   Consuming projects: <link rel="stylesheet" href="styles.css">
+   This file @imports every global stylesheet so a single link tag is sufficient. */
+@import url('./colors_and_type.css');

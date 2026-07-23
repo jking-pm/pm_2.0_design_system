@@ -1,0 +1,23 @@
+<!-- @dsCard group="Slides" viewport="1920x1080" subtitle="Dark feature — copy + chips left, image right" name="Dark Feature Slide" -->
+<link rel="stylesheet" href="../styles.css">
+<script src="../image-slot.js"></script>
+<div style="width:1920px;height:1080px;box-sizing:border-box;background:var(--pm2-grad-dark-hero);color:var(--pm2-d-text);display:flex;flex-direction:column;padding:var(--pm2-pad-top) var(--pm2-pad-x) var(--pm2-pad-bottom);font-family:var(--pm2-font-body);position:relative">
+  <img src="../assets/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p class="pm2-eyebrow" style="color:var(--pm2-mint);margin-bottom:20px">Introducing</p>
+  <h2 class="pm2-h2" style="color:#fff;margin-bottom:16px">Feature Name</h2>
+  <p class="pm2-lead" style="color:var(--pm2-d-text);margin-bottom:52px">One-line value statement for the feature.</p>
+  <div style="display:flex;gap:48px;flex:1;align-items:flex-start;position:relative">
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px;max-width:740px">
+      <p class="pm2-body" style="color:var(--pm2-d-muted)">Two to three sentences describing the feature, what it replaces, and the outcome for the operator. Bold the key phrases <strong style="color:#fff">like this</strong>.</p>
+      <div style="display:flex;gap:20px;margin-top:8px">
+        <div class="pm2-chip"><span class="pm2-chip-dot"></span><span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Benefit One</span></div>
+        <div class="pm2-chip"><span class="pm2-chip-dot"></span><span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Benefit Two</span></div>
+      </div>
+    </div>
+    <div style="position:absolute;top:-104px;right:0;bottom:0;width:840px;border-radius:16px;overflow:hidden">
+      <image-slot id="feature-image" placeholder="Drop feature screenshot or photo" fit="cover" style="width:100%;height:100%"></image-slot>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--pm2-font-eyebrow);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--pm2-d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--pm2-font-eyebrow);font-size:15px;letter-spacing:.1em;color:var(--pm2-d-muted);margin:0">N / N</p>
+</div>

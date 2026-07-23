@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Saira+Condensed:wght@500;600;700&amp;family=Michroma&amp;display=swap" rel="stylesheet">
+<script src="image-slot.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+(function(){
+  function draw(){ if(window.lucide){ lucide.createIcons(); } }
+  window.addEventListener('load', function(){
+    draw();
+    var tries=0; var t=setInterval(function(){ draw(); if(++tries>20) clearInterval(t); }, 150);
+  });
+})();
+</script>
+<link rel="stylesheet" href="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/colors_and_type.css">
+<script src="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/_ds_bundle.js"></script>
+<style>
+:root{
+  --display:'Saira Condensed','Arial Narrow',system-ui,sans-serif;
+  --eyebrow:'Michroma',var(--display);
+  --body:'Inter',system-ui,sans-serif;
+  --green:#00B74F; --green-bright:#16D26A; --green-ink:#00863A; --mint:#7DF0AD;
+  --teal:#00B2A9; --blue:#005EB8; --red:#E5484D;
+  --d-bg:#070B0A; --d-text:#F3F7F5; --d-muted:#9DB0A8;
+  --ink:#0B1512; --ink2:#34423D; --muted:#5C6B64; --border:#E4EAE7; --soft:#F5F8F6; --tint:#EEF5F0;
+  --t-hero:168px; --t-title:88px; --t-sub:42px; --t-body:30px; --t-small:24px;
+  --pad-x:120px; --pad-top:92px; --pad-bottom:88px;
+}
+body{margin:0;background:#0B100E}
+a{color:#00863A;text-decoration:none} a:hover{color:#00B74F}
+.pm-gif-still{display:none !important}
+@media print{.pm-gif-live{display:none !important}.pm-gif-still{display:block !important}}
+
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%" data-uneditable="">
+
+<section data-label="Welcome" data-speaker-notes="Welcome everyone, set the frame for the day: AI in process industries." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;left:120px;height:58px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 28px">AI in Process Industries</p>
+  <h1 style="font-family:var(--display);font-weight:600;font-size:220px;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 36px;color:#fff">Welcome</h1>
+  <p style="font-size:var(--t-sub);font-weight:500;color:var(--d-text);margin:0 0 14px;font-family:var(--display);text-transform:none;line-height:1.2">Material optimization for continuous manufacturing</p>
+  <p style="font-size:var(--t-body);color:var(--d-muted);margin:0">Wednesday, July 29 · Houston, TX</p>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">1 / 22</p>
+</section>
+
+<section data-label="AI-Powered" data-speaker-notes="Who we are in one line: AI-powered manufacturing optimization." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <div style="display:flex;flex-direction:column;gap:0">
+    <h1 style="font-family:var(--display);font-weight:600;font-size:var(--t-hero);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0;color:#fff">AI-Powered</h1>
+    <h1 style="font-family:var(--display);font-weight:600;font-size:var(--t-hero);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0;color:var(--green-bright)">Manufacturing</h1>
+    <h1 style="font-family:var(--display);font-weight:600;font-size:var(--t-hero);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0;color:#fff">Optimization</h1>
+  </div>
+  <div style="display:flex;gap:56px;margin-top:56px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:36px;text-transform:uppercase;margin:0;color:#fff">Karim Pourak</h3>
+      <p style="font-size:22px;color:var(--d-muted);margin:0">CEO &amp; Co-Founder, ProcessMiner</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:36px;text-transform:uppercase;margin:0;color:#fff">Kamran Paynabar, Ph.D.</h3>
+      <p style="font-size:22px;color:var(--d-muted);margin:0">Chief Science Officer &amp; Co-Founder, ProcessMiner</p>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-size:var(--t-small);color:var(--d-muted);margin:0">The AI platform tomorrow's manufacturers run on.</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:76px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">2 / 22</p>
+</section>
+
+<section data-label="Our Platform" data-speaker-notes="Four pillars: monitoring, RCA and centerlining, adaptive modeling, autonomous optimization." style="background:var(--soft);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-light-bg.svg" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 20px">About ProcessMiner</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px">Our Platform</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--ink2);margin:0 0 56px;line-height:1.2">Raw process data to real-time optimization.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--green-ink);margin:0">01</p>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0">Intelligent Process Monitoring</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Continuously ingests historian, sensor, lab, and quality data to reveal live operating conditions, deviations, and emerging trends.</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--green-ink);margin:0">02</p>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0">Root Cause Analysis &amp; Centerlining</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Ranks the process variables most likely driving off-target quality, helping teams move from symptoms to action faster.</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--green-ink);margin:0">03</p>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0">Adaptive Self-Learning Modeling</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Uses soft sensors, new lab results, and real-time monitoring to adjust and align to each grade for the most accurate models.</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--green-ink);margin:0">04</p>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0">Autonomous Closed-Loop Optimization</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Converts real-time predictions into closed-loop control, delivering energy savings, improved yield, and consistent throughput.</p>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--muted);margin:0">3 / 22</p>
+</section>
+
+<section data-label="Competitive Edge" data-speaker-notes="What customers actually get: OEE, chemical and energy savings, empowered operators." style="background:var(--soft);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-light-bg.svg" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 20px">What We Deliver</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px">Competitive Edge</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--ink2);margin:0 0 56px;line-height:1.2">Savings, sustainability, and speed to value.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:28px">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0;color:var(--green-ink)">OEE Improvement</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Increases machine performance and longevity as monitoring, prediction, and automation support optimal conditions.</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0;color:var(--green-ink)">Chemical &amp; Material Savings</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Reduces unnecessary overfeeding of chemistry and other inputs while maintaining quality spec.</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0;color:var(--green-ink)">Energy Savings</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Optimizes process conditions to drive necessary energy use, reduce wasted consumption, and protect product quality.</p>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:40px 36px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);display:flex;flex-direction:column;gap:18px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0;color:var(--green-ink)">Operator Empowerment</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--muted);margin:0">Gives operators on-demand and actionable insights, RCA support, and recommendations across every shift.</p>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--muted);margin:0">4 / 22</p>
+</section>
+
+<section data-label="Process" data-speaker-notes="How it works end to end: historian in, predictions and recommendations out, closed loop when ready." style="background:var(--soft);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-light-bg.svg" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 20px">Autonomous AI-Powered Optimization</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 24px">Process</h2>
+  <p style="font-size:var(--t-body);line-height:1.5;color:var(--muted);margin:0 0 52px;max-width:1400px">We connect to your historian to read real-time process data from sensors all along the manufacturing line. Our models then predict, recommend, and even automate optimization in a closed-loop system.</p>
+  <div style="display:flex;align-items:stretch;gap:24px;margin-bottom:48px">
+    <div style="flex:1;background:var(--tint);border:1px solid var(--border);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:38px;text-transform:uppercase;margin:0">Data Historian</h3>
+      <p style="font-size:26px;color:var(--muted);margin:0">Local or cloud. Live process data from sensors along the entire line.</p>
+    </div>
+    <div style="display:flex;align-items:center;font-size:48px;color:var(--green);font-weight:700">→</div>
+    <div style="flex:1.2;background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:38px;text-transform:uppercase;margin:0;color:#fff">ProcessMiner Platform</h3>
+      <p style="font-size:26px;color:var(--d-muted);margin:0">Models <strong style="color:var(--mint)">predict</strong>, <strong style="color:var(--mint)">recommend</strong>, and <strong style="color:var(--mint)">automate</strong> — with PM AI Agent as the operator assistant.</p>
+    </div>
+    <div style="display:flex;align-items:center;font-size:48px;color:var(--green);font-weight:700">→</div>
+    <div style="flex:1;background:var(--tint);border:1px solid var(--border);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:38px;text-transform:uppercase;margin:0">Autonomous Optimization</h3>
+      <p style="font-size:26px;color:var(--muted);margin:0">Closed loop. Setpoints written back to your quality controller.</p>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px 28px">
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> Advanced monitoring</p>
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> Real-time quality prediction</p>
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> Root cause analysis</p>
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> Actionable recommendations</p>
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> KPI reporting</p>
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> Condition monitoring</p>
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> Event notification</p>
+    <p style="font-size:26px;margin:0;color:var(--ink2)"><span style="color:var(--green);font-weight:700">✓</span> PM AI Agent operator assistant</p>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--muted);margin:0">5 / 22</p>
+</section>
+
+<section data-label="Process Data Flow" data-speaker-notes="Visual walkthrough of the platform on the line: historian to platform to dashboard, with sensors reading process data across the machine and a closed loop back to it." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 18px">On the Manufacturing Line</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 14px;color:#fff">Process Data Flow</h2>
+  <p style="font-size:24px;line-height:1.4;color:var(--d-muted);margin:0 0 16px;max-width:1500px">Real-time data moves from your historian, through the platform, and back to the line — closing the loop from prediction to action.</p>
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:220px">
+      <div style="width:60px;height:60px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="database" width="26" height="26" color="#4fd8cf" stroke-width="1.8"></i></div>
+      <div style="text-align:center">
+        <p style="font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0">Data Historian</p>
+        <p style="font-size:14px;color:var(--d-muted);margin:2px 0 0">Local or cloud</p>
+      </div>
+    </div>
+    <div style="height:60px;flex:1;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--green);font-weight:700">→</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:250px">
+      <div style="width:68px;height:68px;border-radius:999px;background:rgba(0,183,79,.16);border:2px solid rgba(22,210,106,.7);box-shadow:0 0 0 6px rgba(0,183,79,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="share-2" width="28" height="28" color="#4ee08a" stroke-width="1.8"></i></div>
+      <div style="text-align:center">
+        <p style="font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0">Autonomous Optimization</p>
+        <p style="font-size:14px;color:var(--green-bright);margin:2px 0 0">Closed loop</p>
+      </div>
+    </div>
+    <div style="height:60px;flex:1;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--green);font-weight:700">→</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:180px">
+      <div style="width:60px;height:60px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="settings" width="26" height="26" color="#4ee08a" stroke-width="1.8"></i></div>
+      <p style="font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0">API</p>
+    </div>
+    <div style="height:60px;flex:1;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--green);font-weight:700">→</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:220px">
+      <div style="width:60px;height:60px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="layout-dashboard" width="26" height="26" color="#4ee08a" stroke-width="1.8"></i></div>
+      <p style="font-family:var(--display);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0">Client Dashboard</p>
+    </div>
+  </div>
+
+  <div style="background:rgba(0,183,79,.10);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:8px 32px;text-align:center;margin-bottom:4px">
+    <p style="font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-bright);margin:0">Process Data</p>
+  </div>
+
+  <div style="display:flex;gap:20px;flex:1;min-height:0">
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+      <div style="display:flex;justify-content:space-between;padding:0 30px 2px">
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+        <div style="width:0;height:16px;border-left:2px dashed rgba(22,210,106,.55)"></div>
+      </div>
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column">
+        <div style="flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;position:relative">
+          <img src="uploads/papermachine.png" alt="Paper machine on the line, sensors reading process data across every stage" style="max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))">
+          <div style="position:absolute;right:2%;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px">
+            <div style="width:64px;height:64px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="hard-hat" width="26" height="26" color="#4fd8cf" stroke-width="1.8"></i></div>
+            <p style="font-family:var(--display);font-weight:600;font-size:16px;text-transform:uppercase;color:#fff;margin:0;text-align:center;line-height:1.2">Quality<br>Controller</p>
+          </div>
+        </div>
+        <p style="text-align:center;font-family:var(--body);font-weight:400;font-size:14px;color:#fff;margin:6px 0 0">Paper machine — for illustration</p>
+      </div>
+    </div>
+    <div style="width:340px;flex-shrink:0;background:rgba(0,183,79,.12);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:14px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--green-bright);margin:0">ProcessMiner Dashboard</p>
+      <p style="font-family:var(--display);font-weight:600;font-size:24px;text-transform:uppercase;color:#fff;margin:0 0 6px">PM Agent™ AI Assistant</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <p style="font-size:19px;margin:0;color:#fff"><span style="color:var(--green-bright);font-weight:700">✓</span> Advanced monitoring</p>
+        <p style="font-size:19px;margin:0;color:#fff"><span style="color:var(--green-bright);font-weight:700">✓</span> Real-time quality prediction</p>
+        <p style="font-size:19px;margin:0;color:#fff"><span style="color:var(--green-bright);font-weight:700">✓</span> Root cause analysis</p>
+        <p style="font-size:19px;margin:0;color:#fff"><span style="color:var(--green-bright);font-weight:700">✓</span> Actionable recommendations</p>
+        <p style="font-size:19px;margin:0;color:#fff"><span style="color:var(--green-bright);font-weight:700">✓</span> KPI reporting</p>
+        <p style="font-size:19px;margin:0;color:#fff"><span style="color:var(--green-bright);font-weight:700">✓</span> Condition monitoring</p>
+        <p style="font-size:19px;margin:0;color:#fff"><span style="color:var(--green-bright);font-weight:700">✓</span> Event notification</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">6 / 22</p>
+</section>
+
+<section data-label="Use Case: Dosing" data-speaker-notes="Real paper line: less chemistry, tighter variation, better target adherence vs operator baseline." style="background:var(--soft);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-light-bg.svg" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 20px">Use Case · Paper Manufacturing Line</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 20px">Chemistry Dosing &amp; Quality</h2>
+  <p style="font-size:var(--t-body);line-height:1.4;color:var(--muted);margin:0 0 32px">Optimization by ProcessMiner (green) versus manual adjustments by the machine operator (blue).</p>
+  <div style="display:flex;gap:40px;flex:1;min-height:0;align-items:center">
+    <div style="width:340px;flex-shrink:0;display:flex;flex-direction:column;gap:28px">
+      <div style="border-top:3px solid var(--green);padding-top:14px">
+        <p style="font-family:var(--display);font-weight:600;font-size:56px;line-height:.95;margin:0;color:var(--green-ink);font-variant-numeric:tabular-nums">25%</p>
+        <p style="font-size:24px;font-weight:600;margin:6px 0 0">Less chemistry</p>
+        <p style="font-size:24px;color:var(--muted);margin:3px 0 0">Reduced wet-strength dosage</p>
+      </div>
+      <div style="border-top:3px solid var(--green);padding-top:14px">
+        <p style="font-family:var(--display);font-weight:600;font-size:56px;line-height:.95;margin:0;color:var(--green-ink);font-variant-numeric:tabular-nums">63%</p>
+        <p style="font-size:24px;font-weight:600;margin:6px 0 0">Better target adherence</p>
+        <p style="font-size:24px;color:var(--muted);margin:3px 0 0">vs. operator baseline</p>
+      </div>
+      <div style="border-top:3px solid var(--green);padding-top:14px">
+        <p style="font-family:var(--display);font-weight:600;font-size:56px;line-height:.95;margin:0;color:var(--green-ink);font-variant-numeric:tabular-nums">28%</p>
+        <p style="font-size:24px;font-weight:600;margin:6px 0 0">Reduced variation</p>
+        <p style="font-size:24px;color:var(--muted);margin:3px 0 0">Tighter, consistent quality</p>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;gap:32px;min-width:0">
+      <div style="flex:1;aspect-ratio:1.21;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);overflow:hidden;min-width:0">
+        <image-slot id="uc-dosing-chart" src="brand/chart-chemistry-reduction-sq.png" fit="cover" placeholder="Drop chart: wet strength dosage — operator vs ProcessMiner" style="width:100%;height:100%"></image-slot>
+      </div>
+      <div style="flex:1;aspect-ratio:1.21;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 1px 2px rgba(11,21,18,.06),0 1px 3px rgba(11,21,18,.05);overflow:hidden;min-width:0">
+        <image-slot id="uc-quality-chart" src="brand/chart-target-adherence-sq.png" fit="cover" placeholder="Drop chart: wet tensile quality — operator vs ProcessMiner" style="width:100%;height:100%"></image-slot>
+      </div>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--muted);margin:0">7 / 22</p>
+</section>
+
+<section data-label="Use Case: Savings" data-speaker-notes="Tracked cost savings over one year on the same deployment, starting May 2023." style="background:var(--soft);color:var(--ink);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-light-bg.svg" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);margin:0 0 20px">Use Case · Paper Manufacturing Line</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 24px">Estimated Savings</h2>
+  <p style="font-size:var(--t-body);line-height:1.5;color:var(--muted);margin:0 0 40px">Tracked cost savings over a one-year period. Start date: May 2023.</p>
+  <div style="flex:1;display:flex;gap:28px;min-height:0">
+    <div style="flex:1;background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:0 1px 2px rgba(11,21,18,.06)">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0">Est. monthly value</p>
+      <div style="flex:1;min-height:0"><image-slot id="uc-monthly-chart" placeholder="Drop chart: estimated monthly value" radius="12"></image-slot></div>
+    </div>
+    <div style="flex:1;background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px;min-width:0;box-shadow:0 1px 2px rgba(11,21,18,.06)">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0">Est. monthly cumulative value</p>
+      <div style="flex:1;min-height:0"><image-slot id="uc-cumulative-chart" placeholder="Drop chart: estimated cumulative value" radius="12"></image-slot></div>
+    </div>
+    <div style="width:400px;flex-shrink:0;background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;border-radius:16px;padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <p style="font-family:var(--display);font-weight:600;font-size:120px;line-height:.95;margin:0;color:var(--green-bright);font-variant-numeric:tabular-nums">$1.5M</p>
+      <p style="font-size:30px;font-weight:600;color:#fff;margin:0">Cumulative savings</p>
+      <p style="font-size:24px;color:var(--d-muted);margin:0">A single deployment, measured over 12 months</p>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--muted);margin:0">8 / 22</p>
+</section>
+
+<section data-label="Real-Time Prediction" data-speaker-notes="Lab takes 30-60 minutes; we predict every 30 seconds so operators can act before waste." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">INTRODUCING</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:#fff">PM STUDIO™</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--d-text);margin:0 0 52px;line-height:1.2">Optimization in the hands of your operators.</p><div style="display:flex;gap:48px;flex:1;align-items:flex-start;position:relative">
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px;max-width:740px">
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">PM Studio is a new, <strong style="color:#fff">no-code platform</strong> that equips your team to track the tags and variables that matter most to your plant. <br data-om-id="96503679:238"><br data-om-id="96503679:239">Once connected to your historian, operators can build and deploy <strong style="color:#fff">living models in minutes</strong>. These models adapt to your process data in real-time and <strong style="color:#fff">auto-select the best model</strong> for any given moment.&nbsp;<br data-om-id="96503679:240"><br data-om-id="96503679:241">It's a new layer of optimization and ownership, and puts more of your process data at your fingertips.</p>
+      
+      <div style="display:flex;gap:20px;margin-top:8px">
+        <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+          <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+          <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">No-Code Modeling</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+          <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+          <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Deploy in Minutes</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+          <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+          <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Auto Selection</span>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;top:-104px;right:0;bottom:195px;width:840px;border-radius:16px;overflow:hidden">
+      <img src="uploads/a-portrait-of-an-industrial-man-engineer-with-lapt-2026-01-05-06-17-25-utc.jpg" alt="Engineer reviewing process data on a laptop" style="width:100%;height:100%;object-fit:cover;display:block">
+    </div>
+  </div>
+  
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">9 / 22</p>
+</section><section data-label="Real-Time Prediction" data-speaker-notes="Lab takes 30-60 minutes; we predict every 30 seconds so operators can act before waste." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">PM STUDIO</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:#fff">REAL-TIME PREDICTION</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--d-text);margin:0 0 52px;line-height:1.2">Quality updates early enough to act on.</p><div style="display:flex;gap:48px;flex:1;align-items:flex-start;position:relative">
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px;max-width:740px">
+      <div style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0"><div style="font-size: 28px">Lab results can take 30-60 minutes.<br>We predict quality trends every 30 seconds.</div><div><br></div><div><div style="font-size: 28px">PM Studio delivers adaptive, grade-specific models trained on your process and quality data. These models predict a wide range of tags in real time and continuously update them with new lab values.&nbsp;</div><div><br></div><div style="font-size: 28px">Operators can act in time to protect quality before lab results come back and waste is already booked.</div><div><br></div></div></div>
+      
+      <div style="display:flex;gap:20px;margin-top:32px">
+        <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+          <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+          <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Grade/SKU specific</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+          <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+          <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Continuously learns</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+          <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+          <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Auto-Model Selection</span>
+        </div>
+      </div>
+    </div>
+    <div style="position:absolute;top:-104px;right:0;bottom:99px;width:840px;border-radius:16px;overflow:hidden">
+      <img src="uploads/reactive-vs-proactive-loop-4x3-email-600w-86c00a46.gif" alt="Reactive vs proactive monitoring comparison" style="width:100%;height:100%;object-fit:cover;display:block">
+    </div>
+  </div>
+  
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">9 / 22</p>
+</section>
+
+<section data-label="Root Cause Analysis" data-speaker-notes="An alert says something is wrong; RCA says what to check and in what order." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">PM Studio</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:#fff">Root Cause Analysis</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--d-text);margin:0 0 52px;line-height:1.2">When something is off, know where to look first.</p>
+  <div style="display:flex;gap:48px;flex:1;align-items:flex-start;position:relative">
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px;max-width:700px">
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">An alert tells you when something is wrong. RCA shows you <strong style="color:#fff">what to check and in what order</strong>.</p>
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">When a quality metric breaches a limit, PM Studio ranks the most likely process variables by measured impact on a grade or line.</p>
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">Your operators can focus on fixing the problem, not hunting for it.</p>
+    </div>
+    <div style="width:800px;flex-shrink:0;margin-top:-56px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:16px">
+      <video src="uploads/rca-preview-3eb82942.mp4" autoplay="" loop="" muted="" playsinline="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:8px"></video>
+    </div>
+  </div>
+  <div style="display:flex;gap:20px;margin-top:32px">
+    <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+      <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+      <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Immediate flag</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+      <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+      <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Ranked influence</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+      <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+      <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Definitive starting point</span>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">10 / 22</p>
+</section>
+
+<section data-label="Intelligent Centerlining" data-speaker-notes="Golden-run corridors per grade; drift is visible immediately and links straight to RCA." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">PM Studio</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:#fff">Intelligent Centerlining™</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--d-text);margin:0 0 52px;line-height:1.2">Holding spec to golden-run parameters.</p>
+  <div style="display:flex;gap:48px;flex:1;align-items:flex-start;position:relative">
+    <div style="flex:1;display:flex;flex-direction:column;gap:28px;max-width:700px">
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">Centerlining tracks key process variables inside a grade-specific target corridor — <strong style="color:#fff">the parameters that define a golden run</strong> for your product.</p>
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">When a variable drifts outside its corridor, operators see it immediately. One click links the deviation to Root Cause Analysis.</p>
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">Identify problems before they show up in product.</p>
+    </div>
+    <div style="position:absolute;top:-104px;right:0;width:800px;flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px">
+      <img class="pm-gif-live" src="uploads/golden-run-loop-4x3-email-600w-9a9f3c3f.gif" alt="Golden-run corridor radar animation" style="width:100%;display:block;border-radius:8px"><img class="pm-gif-still" src="uploads/golden-run-loop-4x3-email-600w-still.png" alt="Golden-run corridor radar animation" style="width:100%;display:block;border-radius:8px">
+      <div style="display:flex;gap:32px;padding:0 8px 4px">
+        <p style="font-size:24px;color:var(--d-muted);margin:0"><span style="color:#16D26A">●</span> In corridor</p>
+        <p style="font-size:24px;color:var(--d-muted);margin:0"><span style="color:#E5484D">●</span> Drift — one click to RCA</p>
+      </div>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">11 / 22</p>
+</section>
+
+<section data-label="PM AI Agent" data-speaker-notes="Talk to your machines: an assistant trained on the facility, process data, and SOPs." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">On-Demand Analysis</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:#fff">PM AI Agent™</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--d-text);margin:0 0 52px;line-height:1.2">On-demand intelligence for every operator.</p>
+  <div style="display:flex;gap:48px;flex:1;align-items:flex-start;position:relative">
+    <div style="flex:1;display:flex;flex-direction:column;gap:24px;max-width:720px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <p style="align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:16px 30px;font-size:26px;color:#fff;margin:0">What changed in last night's run?</p>
+        <p style="align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:16px 30px;font-size:26px;color:#fff;margin:0">Why is pressure dropping on this grade?</p>
+        <p style="align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:16px 30px;font-size:26px;color:#fff;margin:0">When was the last successful run?</p>
+      </div>
+      <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0">These are just some of the questions your team can ask our dedicated AI assistant, trained on your facility, process data, and SOPs. PM Agent makes it possible to "talk" to your machines and get real-time insights and on-demand expertise.</p>
+    </div>
+    <div style="width:920px;flex-shrink:0;display:flex;flex-direction:column;gap:20px;margin-top:-102px">
+      <div style="border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.10)">
+        <img class="pm-gif-live" src="uploads/pm-ai-agent-widget-email-600w.gif" alt="PM AI Agent chat widget answering a question" style="width:100%;display:block"><img class="pm-gif-still" src="uploads/pm-ai-agent-widget-email-600w-still.png" alt="PM AI Agent chat widget answering a question" style="width:100%;display:block">
+      </div>
+      <p style="font-size:24px;line-height:1.5;color:var(--d-muted);margin:0"><span style="color:var(--green-bright);font-weight:600">Expertise at scale</span> — the same domain knowledge available 24/7, even off shift.</p>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">12 / 22</p>
+</section>
+
+
+
+<section data-label="Technology Stack" data-speaker-notes="How the pieces fit: floor to platform to knowledge sources, with PM AI Agent across all of it." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">Under the Hood</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 32px;color:#fff">Technology Stack</h2>
+  <div style="display:flex;gap:28px;flex:1;min-height:0">
+    <div style="width:430px;flex-shrink:0;display:flex;flex-direction:column;gap:12px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;text-transform:uppercase;color:var(--d-muted);margin:0">On the floor</p>
+      <div style="position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 32px">
+        <h3 style="font-family:var(--display);font-weight:600;font-size:34px;text-transform:uppercase;margin:0 0 6px;color:#fff">Manufacturing Machine</h3>
+        <p style="font-size:24px;color:var(--d-muted);margin:0">Sensors along the entire line</p>
+        <div style="position:absolute;top:50%;left:100%;transform:translate(12px,-50%);width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:3">
+          <span style="font-family:var(--body);font-size:15px;font-weight:600;color:var(--green-bright);text-align:center;line-height:1.15;white-space:nowrap">Autonomous Control</span>
+          <svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="#16D26A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H4M8 4L4 8l4 4"></path></svg>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding-left:8px">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#16D26A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v10M4 8l4 4 4-4"></path></svg>
+        <span style="font-family:var(--body);font-size:18px;font-weight:600;color:var(--green-bright)">process data</span>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:14px 32px">
+        <h3 style="font-family:var(--display);font-weight:600;font-size:34px;text-transform:uppercase;margin:0 0 4px;color:#fff">Data Historian</h3>
+        <p style="font-size:24px;color:var(--d-muted);margin:0;white-space:nowrap">Local or cloud data storage</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding-left:8px">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#16D26A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V4M4 8l4-4 4 4"></path></svg>
+        <span style="font-family:var(--body);font-size:18px;font-weight:600;color:var(--green-bright)">connect live</span>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 32px">
+        <h3 style="font-family:var(--display);font-weight:600;font-size:34px;text-transform:uppercase;margin:0 0 6px;color:var(--green-bright)">PM Studio™</h3>
+        <p style="font-size:24px;color:var(--d-muted);margin:0 0 4px;line-height:1.3"><strong style="color:#fff">Step 1</strong> — Model creation</p>
+        <p style="font-size:24px;color:var(--d-muted);margin:0;line-height:1.3"><strong style="color:#fff">Step 2</strong> — Live deployment</p>
+      </div>
+    </div>
+    <div style="width:80px;flex-shrink:0"></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:20px;min-width:0">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;text-transform:uppercase;color:var(--d-muted);margin:0">ProcessMiner platform</p>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:16px">
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:18px"><i data-lucide="eye" width="34" height="34" style="flex-shrink:0;color:#58f094"></i><h3 style="font-family:var(--display);font-weight:600;font-size:32px;text-transform:uppercase;margin:0;color:#fff">Monitoring</h3></div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:18px"><i data-lucide="bar-chart-3" width="34" height="34" style="flex-shrink:0;color:#58f094"></i><h3 style="font-family:var(--display);font-weight:600;font-size:32px;text-transform:uppercase;margin:0;color:#fff">Prediction</h3></div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:18px"><i data-lucide="search-check" width="34" height="34" style="flex-shrink:0;color:#58f094"></i><h3 style="font-family:var(--display);font-weight:600;font-size:32px;text-transform:uppercase;margin:0;color:#fff">Root Cause Analysis</h3></div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:18px"><i data-lucide="sliders-horizontal" width="34" height="34" style="flex-shrink:0;color:#58f094"></i><h3 style="font-family:var(--display);font-weight:600;font-size:32px;text-transform:uppercase;margin:0;color:#fff">Intelligent Centerlining™</h3></div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:18px"><i data-lucide="list-checks" width="34" height="34" style="flex-shrink:0;color:#58f094"></i><h3 style="font-family:var(--display);font-weight:600;font-size:32px;text-transform:uppercase;margin:0;color:#fff">Recommendation</h3></div>
+        <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:18px"><i data-lucide="flask-conical" width="34" height="34" style="flex-shrink:0;color:#00B2A9"></i><h3 style="font-family:var(--display);font-weight:600;font-size:32px;text-transform:uppercase;margin:0;color:#fff">TrialMiner™</h3></div>
+      </div>
+    </div>
+    <div style="width:430px;flex-shrink:0;display:flex;flex-direction:column;gap:20px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;text-transform:uppercase;color:var(--d-muted);margin:0">Knowledge sources</p>
+      <div style="flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px;justify-content:center">
+        <p style="font-size:28px;color:#fff;margin:0"><span style="color:var(--green-bright);font-weight:700">✓</span> Machine manuals</p>
+        <p style="font-size:28px;color:#fff;margin:0"><span style="color:var(--green-bright);font-weight:700">✓</span> SOP documentation</p>
+        <p style="font-size:28px;color:#fff;margin:0"><span style="color:var(--green-bright);font-weight:700">✓</span> Operation logs</p>
+        <p style="font-size:28px;color:#fff;margin:0"><span style="color:var(--green-bright);font-weight:700">✓</span> Downtime codes</p>
+        <p style="font-size:28px;color:var(--d-muted);margin:0;font-style:italic">And more</p>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;gap:28px;margin-top:6px;align-items:flex-start">
+    <div style="width:430px;flex-shrink:0"></div>
+    <div style="width:80px;flex-shrink:0"></div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;justify-items:center">
+      <svg width="24" height="46" viewBox="0 0 24 46" fill="none" stroke="#16D26A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2V34M4 27l8 10 8-10"></path></svg>
+      <svg width="24" height="46" viewBox="0 0 24 46" fill="none" stroke="#16D26A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2V34M4 27l8 10 8-10"></path></svg>
+    </div>
+    <div style="width:430px;flex-shrink:0;display:flex;align-items:center;gap:16px;padding-left:20px">
+      <svg width="24" height="46" viewBox="0 0 24 46" fill="none" stroke="#16D26A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2V34M4 27l8 10 8-10"></path></svg>
+      <span style="font-family:var(--body);font-size:17px;font-weight:600;color:var(--green-bright);white-space:nowrap">Retrieval-Augmented Generation (RAG)</span>
+    </div>
+  </div>
+  <div style="margin-top:4px;background:rgba(0,183,79,.10);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:20px 36px;display:flex;align-items:baseline;gap:24px">
+    <h3 style="font-family:var(--display);font-weight:600;font-size:36px;text-transform:uppercase;margin:0;color:var(--green-bright);white-space:nowrap">PM AI Agent™</h3>
+    <p style="font-size:22px;color:var(--d-text);margin:0;white-space:nowrap">24/7, natural-language answers grounded in real-time process data, platform insights, and plant knowledge.</p>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">13 / 22</p>
+</section><section data-label="Technology Stack Diagram" data-speaker-notes="Full technology stack diagram, inserted as-is." style="background:#0A0F0D;display:flex;align-items:center;justify-content:center;box-sizing:border-box" data-deck-skip="">
+  <img src="uploads/ProcessMiner Tech Stack Diagram.jpg" alt="ProcessMiner Technology Stack diagram" style="width:100%;height:100%;object-fit:contain">
+</section>
+
+
+
+<section data-label="Q&amp;A Roundtable" data-speaker-notes="Pause for open discussion before moving into benefits." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px">
+    <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0">Let's Discuss</p>
+    <h1 style="font-family:var(--display);font-weight:600;font-size:var(--t-hero);line-height:1;letter-spacing:-.01em;text-transform:uppercase;margin:0;color:#fff">Q&amp;A Roundtable</h1>
+    <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--d-text);margin:0">We want to hear from you</p>
+    <div style="display:flex;gap:20px;margin-top:24px">
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+        <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+        <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">Top manufacturing challenges</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+        <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+        <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">AI adoption &amp; implementation</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:20px 36px">
+        <span style="width:12px;height:12px;border-radius:50%;background:var(--green-bright);flex-shrink:0"></span>
+        <span style="font-weight:600;font-size:24px;color:#fff;white-space:nowrap">ROI-centric KPIs</span>
+      </div>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+</section>
+
+<section data-label="Agnostic Platform Diagram" data-speaker-notes="Full architecture diagram: plant floor OT systems on the left, security spine in the middle, ProcessMiner platform capabilities on the right, closing in the autonomous closed-loop." data-om-raster="" style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);overflow:hidden;font-family:var(--body);position:relative">
+
+      <!-- texture: dot grid, bottom-left -->
+      <div style="position:absolute;left:0;bottom:46px;width:640px;height:480px;background-image:radial-gradient(rgba(0,217,95,.55) 1.2px, transparent 1.3px);background-size:26px 26px;opacity:.10;-webkit-mask-image:radial-gradient(120% 120% at 0% 100%, #000 30%, transparent 72%);mask-image:radial-gradient(120% 120% at 0% 100%, #000 30%, transparent 72%);z-index:0;"></div>
+
+      <!-- header -->
+      <div style="position:absolute;left:120px;top:76px;font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);z-index:5;">In the Cloud or On-Prem</div>
+      <div style="position:absolute;left:118px;top:106px;font-family:var(--display);font-weight:600;font-size:var(--t-title);letter-spacing:-.01em;color:#fff;text-transform:uppercase;z-index:5;">Agnostic Platform</div>
+      <img src="brand/logomark-white.png" alt="ProcessMiner" style="position:absolute;right:96px;top:64px;width:132px;height:132px;object-fit:contain;z-index:5;">
+
+      <!-- connectors -->
+      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;z-index:1;transform-origin:0 0;transform:translate(46px,80px) scale(0.90);" fill="none">
+        <defs>
+          <marker id="agN5b" markerWidth="6" markerHeight="6" refX="4.3" refY="3" orient="auto"><path d="M1,0.7 L5.3,3 L1,5.3" stroke="#00d95f" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></marker>
+          <marker id="agB5b" markerWidth="6" markerHeight="6" refX="4.3" refY="3" orient="auto"><path d="M1,0.7 L5.3,3 L1,5.3" stroke="#59A9F6" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></marker>
+          <filter id="pmGlow5b" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur>
+            <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+          </filter>
+        </defs>
+
+        <g stroke="#00d95f" stroke-width="2.5" stroke-linecap="round">
+          <path d="M901,350 L570,350" marker-end="url(#agN5b)"></path>
+          <path d="M450,350 L258,350" marker-end="url(#agN5b)"></path>
+          <path d="M740,650 L883,650" marker-end="url(#agB5b)" stroke="#59A9F6"></path>
+          <path d="M901,830 L568,830" marker-end="url(#agN5b)"></path>
+          <path d="M450,830 L258,830" marker-end="url(#agN5b)"></path>
+        </g>
+
+        <g stroke="#59A9F6" stroke-width="2.5" stroke-linecap="round">
+          <path d="M901,505 L570,505" marker-end="url(#agN5b)" stroke="#00d95f"></path>
+          <path d="M450,505 L190,505 L190,720" marker-end="url(#agB5b)"></path>
+          <path d="M210,720 L280,720" marker-end="url(#agB5b)"></path>
+          <path d="M901,560 L690,560 L690,580" marker-end="url(#agN5b)" stroke="#00d95f"></path>
+          <path d="M550,650 L622,650" marker-end="url(#agB5b)"></path>
+          <path d="M240,505 L432,650" marker-end="url(#agB5b)"></path>
+        </g>
+
+      </svg>
+
+      <div style="position:absolute;inset:0;transform-origin:0 0;transform:translate(46px,80px) scale(0.90);z-index:1">
+        <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;transform-origin:0 0;transform:translate(28px,-20px)" fill="none">
+          <circle cx="1450" cy="645" r="255" stroke="rgba(0,217,95,.12)" stroke-width="16"></circle>
+          <circle cx="1450" cy="645" r="255" stroke="#00d95f" stroke-width="3" opacity="0.9" filter="url(#pmGlow5b)"></circle>
+          <g fill="#00d95f" filter="url(#pmGlow5b)">
+            <path transform="translate(1561,415) rotate(25.7)" d="M-8,-6.5 L9,0 L-8,6.5 Z"></path>
+            <path transform="translate(1699,588) rotate(77.2)" d="M-8,-6.5 L9,0 L-8,6.5 Z"></path>
+            <path transform="translate(1649,804) rotate(128.6)" d="M-8,-6.5 L9,0 L-8,6.5 Z"></path>
+            <path transform="translate(1450,900) rotate(180)" d="M-8,-6.5 L9,0 L-8,6.5 Z"></path>
+            <path transform="translate(1251,804) rotate(231.4)" d="M-8,-6.5 L9,0 L-8,6.5 Z"></path>
+            <path transform="translate(1201,588) rotate(-77.2)" d="M-8,-6.5 L9,0 L-8,6.5 Z"></path>
+            <path transform="translate(1339,415) rotate(-25.7)" d="M-8,-6.5 L9,0 L-8,6.5 Z"></path>
+          </g>
+        </svg>
+
+      <div style="position:absolute;left:80px;top:230px;width:800px;height:740px;border-radius:20px;background:rgba(255,255,255,0.035);border:1px solid rgba(0,217,95,0.26);z-index:0;"></div>
+      <div style="position:absolute;left:114px;top:252px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:#00d95f;z-index:3;">Plant Floor — OT / On-Prem</div>
+
+      <div style="position:absolute;left:144px;top:304px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="hard-hat" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:408px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Operator</div>
+
+      <div style="position:absolute;left:454px;top:304px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="monitor" width="42" height="42"></i></div>
+      <div style="position:absolute;left:390px;top:408px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:#fff;z-index:3;">ProcessMiner Dashboard</div>
+
+      <div style="position:absolute;left:457.5px;top:462.5px;width:85px;height:85px;display:flex;align-items:center;justify-content:center;z-index:3;filter:drop-shadow(0 0 16px rgba(89,169,246,.35));">
+        <svg width="85" height="85" viewBox="0 0 100 100">
+          <g stroke="#59A9F6" stroke-width="5" stroke-linecap="round">
+            <line x1="34" y1="20" x2="34" y2="7"></line>
+            <line x1="50" y1="20" x2="50" y2="7"></line>
+            <line x1="66" y1="20" x2="66" y2="7"></line>
+            <line x1="34" y1="80" x2="34" y2="93"></line>
+            <line x1="50" y1="80" x2="50" y2="93"></line>
+            <line x1="66" y1="80" x2="66" y2="93"></line>
+            <line x1="20" y1="34" x2="7" y2="34"></line>
+            <line x1="20" y1="46" x2="7" y2="46"></line>
+            <line x1="20" y1="58" x2="7" y2="58"></line>
+            <line x1="20" y1="70" x2="7" y2="70"></line>
+            <line x1="80" y1="34" x2="93" y2="34"></line>
+            <line x1="80" y1="46" x2="93" y2="46"></line>
+            <line x1="80" y1="58" x2="93" y2="58"></line>
+            <line x1="80" y1="70" x2="93" y2="70"></line>
+          </g>
+          <rect x="20" y="20" width="60" height="60" rx="14" fill="#59A9F6"></rect>
+          <text x="50" y="60" text-anchor="middle" font-family="var(--pm-font-heading)" font-weight="700" font-size="28" letter-spacing=".5" fill="#0a0f0e">IoT</text>
+        </svg>
+      </div>
+      <div style="position:absolute;left:390px;top:563px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">IoT Controller</div>
+
+      <div style="position:absolute;left:144px;top:459px;width:92px;height:92px;border-radius:50%;background:#0d1216;border:2.5px solid #59A9F6;box-shadow:0 0 22px rgba(89,169,246,.22), inset 0 0 14px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="radio-tower" width="42" height="42"></i></div>
+      <div style="position:absolute;left:82px;top:558px;width:216px;height:32px;background:#0a0f0e;z-index:2;"></div>
+      <div style="position:absolute;left:82px;top:563px;width:216px;text-align:center;white-space:nowrap;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Process Sensors</div>
+
+      <div style="position:absolute;left:454px;top:604px;width:92px;height:92px;border-radius:50%;background:#0d1216;border:2.5px solid #59A9F6;box-shadow:0 0 22px rgba(89,169,246,.22), inset 0 0 14px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="database" width="40" height="40"></i></div>
+      <div style="position:absolute;left:405px;top:708px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Historian (SCADA)</div>
+
+      <div style="position:absolute;left:644px;top:604px;width:92px;height:92px;border-radius:22px;background:#0d1216;border:2.5px solid #59A9F6;box-shadow:0 0 22px rgba(89,169,246,.22), inset 0 0 14px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="server" width="42" height="42"></i></div>
+      <div style="position:absolute;left:595px;top:708px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:#fff;z-index:3;">PM Data Connector</div>
+
+      <div style="position:absolute;left:454px;top:784px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="network" width="40" height="40"></i></div>
+      <div style="position:absolute;left:385px;top:888px;width:230px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">ERP/MES Integration</div>
+
+      <div style="position:absolute;left:144px;top:784px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="user-round" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:888px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Analyst</div>
+
+      <div style="position:absolute;left:570px;top:314px;width:331px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Real-Time Prediction &amp; Recommendation</div>
+      <div style="position:absolute;left:258px;top:314px;width:192px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Open-Loop Recommendation</div>
+      <div style="position:absolute;left:580px;top:480px;width:320px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Closed-Loop Recommendation</div>
+      <div style="position:absolute;left:610px;top:536px;width:290px;text-align:center;white-space:nowrap;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Closed-Loop Recommendation</div>
+      <div style="position:absolute;left:160px;top:690px;width:60px;height:60px;border-radius:50%;background:#0d1216;border:2px solid #59A9F6;box-shadow:0 0 18px rgba(89,169,246,.22), inset 0 0 10px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="toggle-right" width="28" height="28"></i></div>
+      <div style="position:absolute;left:135px;top:756px;width:110px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Controller</div>
+      <div style="position:absolute;left:280px;top:690px;width:60px;height:60px;border-radius:50%;background:#0d1216;border:2px solid #59A9F6;box-shadow:0 0 18px rgba(89,169,246,.22), inset 0 0 10px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="fan" width="28" height="28"></i></div>
+      <div style="position:absolute;left:255px;top:756px;width:110px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Pump</div>
+      <div style="position:absolute;left:260px;top:458px;width:170px;text-align:center;white-space:nowrap;line-height:1.35;font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8cc6ff;z-index:4;">Modbus TCP<br>RS-485 · 4–20 mA</div>
+      <div style="position:absolute;left:738px;top:626px;width:160px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#59A9F6;z-index:4;">Real-Time</div>
+      <div style="position:absolute;left:738px;top:660px;width:160px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#59A9F6;z-index:4;">Process Data</div>
+      <div style="position:absolute;left:600px;top:804px;width:300px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Analytics data · API</div>
+
+      <div style="position:absolute;left:905px;top:255px;width:64px;height:690px;border-radius:32px;background:linear-gradient(180deg,#00c357 0%,#00893c 100%);box-shadow:0 0 34px rgba(0,183,79,.45);display:flex;align-items:center;justify-content:center;z-index:2;">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--pm-font-heading);font-weight:600;font-size:28px;letter-spacing:.30em;color:#fff;text-transform:uppercase;">Security</span>
+      </div>
+      <div style="position:absolute;left:903px;top:255px;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:0 0 24px rgba(0,217,95,.4);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="shield-check" width="36" height="36"></i></div>
+
+        <div style="position:absolute;inset:0;transform:translate(28px,-20px)">
+        <div style="position:absolute;left:1290px;top:485px;width:320px;height:320px;border-radius:50%;background:transparent;border:2px solid #fff;z-index:2;"></div>
+        <div style="position:absolute;left:1375px;top:543px;width:150px;height:140px;z-index:3;color:#58f094;">
+          <i data-lucide="message-square" width="75" height="75" stroke-width="0.7" style="position:absolute;top:28px;right:2px;transform:scaleX(-1);"></i>
+          <div style="position:absolute;bottom:-8px;left:18px;width:105px;height:105px;">
+            <div style="position:absolute;left:9px;top:9px;width:87px;height:78px;border-radius:14px;background:#0a0f0e;"></div>
+            <i data-lucide="message-square" width="105" height="105" stroke-width="0.7" style="position:absolute;top:0;left:0;color:#58f094;"></i>
+            <img src="brand/logomark-white.png" alt="ProcessMiner" style="position:absolute;left:31.5px;top:27px;width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(0,217,95,.75));z-index:4;">
+          </div>
+        </div>
+        <div style="position:absolute;left:1330px;top:693px;width:240px;text-align:center;font-family:var(--pm-font-heading);font-weight:400;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:#fff;z-index:4;">PM AI Agent Chatbot™</div>
+
+        <div style="position:absolute;left:1398px;top:338px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="eye" width="48" height="48"></i></div>
+        <div style="position:absolute;left:1330px;top:298px;width:240px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Process Monitoring</div>
+
+        <div style="position:absolute;left:1597px;top:434px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="bar-chart-3" width="48" height="48"></i></div>
+        <div style="position:absolute;left:1721px;top:462px;width:140px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Real-Time<br>Prediction</div>
+
+        <div style="position:absolute;left:1647px;top:650px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="search-check" width="48" height="48"></i></div>
+        <div style="position:absolute;left:1769px;top:678px;width:148px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Root Cause Analysis</div>
+
+        <div style="position:absolute;left:1287px;top:823px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="list-checks" width="48" height="48"></i></div>
+        <div style="position:absolute;left:1187px;top:939px;width:200px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Actionable Recommendations</div>
+
+        <div style="position:absolute;left:1144px;top:644px;width:116px;height:116px;border-radius:50%;background:linear-gradient(135deg,#00B74F 0%,#00893c 100%);border:2.5px solid #7dffb0;box-shadow:0 0 34px rgba(0,217,95,.55);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="cog" width="56" height="56"></i></div>
+        <div style="position:absolute;left:982px;top:678px;width:130px;text-align:right;font-family:var(--pm-font-heading);font-weight:400;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#7dffb0;z-index:3;">Autonomous<br>Closed-Loop</div>
+
+        <div style="position:absolute;left:1508px;top:823px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="sliders-horizontal" width="48" height="48"></i></div>
+        <div style="position:absolute;left:1492px;top:943px;width:240px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Intelligent<br>Centerlining</div>
+
+        <div style="position:absolute;left:1198px;top:434px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="file-bar-chart" width="48" height="48"></i></div>
+        <div style="position:absolute;left:984px;top:462px;width:190px;text-align:right;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Value Capture Reporting</div>
+        </div>
+      </div>
+
+  <p style="position:absolute;bottom:60px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:rgba(255,255,255,.7);margin:0;z-index:7">15 / 22</p>
+</section>
+
+
+
+<section data-label="Operational + Sustainability Benefits" data-speaker-notes="The payoff, shown as the ring of operational improvements and sustainability benefits ProcessMiner delivers." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body);position:relative">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <div style="position:absolute;left:120px;top:50%;transform:translateY(-50%);width:520px;display:flex;flex-direction:column;gap:24px;z-index:5">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">The Payoff</p>
+      <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:#fff">Operational Improvements</h2>
+      <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--green-bright);margin:0;line-height:1.2;text-transform:uppercase">+ Sustainability benefits</p>
+  </div>
+      <div data-om-raster="" style="position:absolute;left:440px;top:212px;width:1740px;height:840px;transform:scale(0.78);transform-origin:0 0">
+
+        <svg viewBox="0 0 1740 840" width="1740" height="840" style="position:absolute;inset:0;overflow:visible" fill="none">
+          <defs>
+            <linearGradient id="pmRingGrad3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#00B74F" stop-opacity=".85"></stop>
+              <stop offset="1" stop-color="#00B2A9" stop-opacity=".35"></stop>
+            </linearGradient>
+          </defs>
+          <circle cx="870" cy="420" r="320" stroke="rgba(255,255,255,.06)" stroke-width="26"></circle>
+          <circle cx="870" cy="420" r="300" stroke="url(#pmRingGrad3)" stroke-width="2.5"></circle>
+        </svg>
+
+        <div style="position:absolute;left:720px;top:270px;width:300px;height:300px;display:flex;align-items:center;justify-content:center;z-index:4">
+          <img src="brand/logo-secondary-white.png" alt="ProcessMiner" style="width:200px;height:auto;display:block">
+        </div>
+
+        <div style="position:absolute;left:721.4px;top:92.1px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="trending-up" width="38" height="38" color="#4fd8cf" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:477.4px;top:138.1px;width:220px;transform:translateY(-50%);text-align:right;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.9)">INCREASE<br>YIELD</div>
+        <div style="position:absolute;left:926.6px;top:92.1px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="tree-pine" width="38" height="38" color="#4ee08a" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:1042.6px;top:138.1px;width:230px;transform:translateY(-50%);text-align:left;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:#fff">SAVE RAW<br>MATERIAL</div>
+        <div style="position:absolute;left:1083.8px;top:224.0px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="flask-conical" width="38" height="38" color="#4ee08a" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:1199.8px;top:270.0px;width:200px;transform:translateY(-50%);text-align:left;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:#fff">SAVE<br>CHEMICALS</div>
+        <div style="position:absolute;left:1119.4px;top:426.1px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="cloud" width="38" height="38" color="#4ee08a" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:1235.4px;top:472.1px;width:200px;transform:translateY(-50%);text-align:left;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:#fff">REDUCE<br>EMISSIONS</div>
+        <div style="position:absolute;left:1016.8px;top:603.8px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="droplet" width="38" height="38" color="#4ee08a" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:1132.8px;top:649.8px;width:200px;transform:translateY(-50%);text-align:left;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:#fff">SAVE WATER</div>
+        <div style="position:absolute;left:824px;top:674px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="zap" width="38" height="38" color="#4ee08a" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:765px;top:786px;width:210px;text-align:center;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:#fff">SAVE ENERGY</div>
+        <div style="position:absolute;left:631.2px;top:603.8px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="user-round" width="38" height="38" color="#4fd8cf" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:387.2px;top:649.8px;width:220px;transform:translateY(-50%);text-align:right;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.9)">SKILLED<br>LABOR GAP</div>
+        <div style="position:absolute;left:528.6px;top:426.1px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="gauge" width="38" height="38" color="#4fd8cf" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:284.6px;top:472.1px;width:220px;transform:translateY(-50%);text-align:right;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.9)">INCREASE<br>THROUGHPUT</div>
+        <div style="position:absolute;left:564.2px;top:224.0px;width:92px;height:92px;border-radius:999px;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 8px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:3"><i data-lucide="circle-check" width="38" height="38" color="#4fd8cf" stroke-width="1.8"></i></div>
+        <div style="position:absolute;left:320.2px;top:270.0px;width:220px;transform:translateY(-50%);text-align:right;font-family:var(--display);font-weight:600;font-size:24px;line-height:1.16;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.9)">OPTIMAL<br>QUALITY</div>
+
+      </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">16 / 22</p>
+</section>
+
+<section data-label="Operational Improvements (Backup)" data-speaker-notes="Backup copy — original boxes layout, kept for reference." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <div style="display:flex;gap:80px;flex:1;align-items:center">
+    <div style="width:560px;flex-shrink:0;display:flex;flex-direction:column;gap:24px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0">The Payoff</p>
+      <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0;color:#fff">Operational Improvements</h2>
+      <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--green-bright);margin:0;line-height:1.2;text-transform:uppercase">+ Sustainability benefits</p>
+    </div>
+    <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px">
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="trending-up" width="28" height="28" color="#4fd8cf" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:#fff">Increase Yield</h3></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="circle-check" width="28" height="28" color="#4fd8cf" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:#fff">Optimal Quality</h3></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="gauge" width="28" height="28" color="#4fd8cf" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:#fff">Increase Throughput</h3></div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,178,169,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="user-round" width="28" height="28" color="#4fd8cf" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:#fff">Bridge the Skilled-Labor Gap</h3></div>
+      <div style="background:rgba(0,183,79,.10);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="tree-pine" width="28" height="28" color="#4ee08a" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:var(--green-bright)">Save Raw Material</h3></div>
+      <div style="background:rgba(0,183,79,.10);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="flask-conical" width="28" height="28" color="#4ee08a" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:var(--green-bright)">Save Chemicals</h3></div>
+      <div style="background:rgba(0,183,79,.10);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="droplet" width="28" height="28" color="#4ee08a" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:var(--green-bright)">Save Water</h3></div>
+      <div style="background:rgba(0,183,79,.10);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="zap" width="28" height="28" color="#4ee08a" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:var(--green-bright)">Save Energy</h3></div>
+      <div style="background:rgba(0,183,79,.10);border:1px solid rgba(22,210,106,.4);border-radius:16px;padding:32px 30px;display:flex;align-items:center;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:rgba(18,24,22,.92);border:1.5px solid rgba(0,183,79,.6);box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="cloud" width="28" height="28" color="#4ee08a" stroke-width="1.8"></i></div><h3 style="font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;text-transform:uppercase;margin:0;color:var(--green-bright)">Reduce Emissions</h3></div>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">17 / 22</p>
+</section>
+
+
+
+
+
+<section data-label="Customer Success Panel" data-speaker-notes="Introduce the panelists before Q&amp;A." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">Proof from the Plant Floor</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 40px;color:#fff">Customer Success Panel</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px">
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:48px 40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:46px;text-transform:uppercase;margin:0;color:#fff">Paul Debomski</h3>
+      <p style="font-size:26px;color:var(--d-muted);margin:0">Global Digital Adoption Manager</p>
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint);margin:8px 0 0">Solenis</p>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:48px 40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:46px;text-transform:uppercase;margin:0;color:#fff">Karim Pourak</h3>
+      <p style="font-size:26px;color:var(--d-muted);margin:0">Co-Founder &amp; CEO</p>
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint);margin:8px 0 0">ProcessMiner</p>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:48px 40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+      <h3 style="font-family:var(--display);font-weight:600;font-size:46px;text-transform:uppercase;margin:0;color:#fff">Abhinav Jain</h3>
+      <p style="font-size:26px;color:var(--d-muted);margin:0">Co-Founder &amp; Managing Partner</p>
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--mint);margin:8px 0 0">Titanium Innovation Investments</p>
+    </div>
+  </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">20 / 22</p>
+</section>
+
+<section data-label="Put Our Platform to the Test" data-speaker-notes="The pilot pitch: no new infrastructure, live in hours, results in days." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:column;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;right:120px;height:56px">
+  <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin:0 0 20px">See It for Yourself</p>
+  <h2 style="font-family:var(--display);font-weight:600;font-size:var(--t-title);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 16px;color:#fff">Put Our Platform to the Test</h2>
+  <p style="font-size:var(--t-sub);font-family:var(--display);font-weight:500;color:var(--d-text);margin:0 0 48px;line-height:1.2">Free two months access to <strong style="color:#fff">PM Studio</strong> <span style="color:var(--mint)">(sign up by Aug 15<sup>th</sup>)</span></p>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:36px;margin-bottom:48px">
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:40px 36px;display:flex;flex-direction:column;gap:16px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--mint);margin:0">01</p>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0;color:#fff">Connect</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--d-muted);margin:0">Connect PM Studio to your historian <strong style="color:#fff">today</strong>. Our pilot program uses your existing infrastructure.</p>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:40px 36px;display:flex;flex-direction:column;gap:16px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--mint);margin:0">02</p>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0;color:#fff">Observe</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--d-muted);margin:0">Watch your data populate and come to life in <strong style="color:#fff">hours</strong>.</p>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:40px 36px;display:flex;flex-direction:column;gap:16px">
+      <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;color:var(--mint);margin:0">03</p>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:40px;line-height:1.05;text-transform:uppercase;margin:0;color:#fff">Optimize</h3>
+      <p style="font-size:26px;line-height:1.5;color:var(--d-muted);margin:0">See measurable results in <strong style="color:#fff">days</strong>, not months.</p>
+    </div>
+  </div>
+  <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:36px 48px;display:flex;justify-content:space-between;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <p style="font-family:var(--display);font-weight:600;font-size:64px;line-height:1;margin:0;color:var(--green-bright)">~30 min</p>
+      <p style="font-size:26px;color:var(--d-muted);margin:0">to connect your historian</p>
+    </div>
+    <svg width="40" height="24" viewBox="0 0 40 24" style="flex:0 0 auto;align-self:center" fill="none"><path d="M2,12 L34,12 M26,4 L34,12 L26,20" stroke="var(--mint)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <p style="font-family:var(--display);font-weight:600;font-size:64px;line-height:1;margin:0;color:var(--green-bright)">Hours</p>
+      <p style="font-size:26px;color:var(--d-muted);margin:0">to a first live model</p>
+    </div>
+    <svg width="40" height="24" viewBox="0 0 40 24" style="flex:0 0 auto;align-self:center" fill="none"><path d="M2,12 L34,12 M26,4 L34,12 L26,20" stroke="var(--mint)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <p style="font-family:var(--display);font-weight:600;font-size:64px;line-height:1;margin:0;color:var(--green-bright)">Under 2 weeks</p>
+      <p style="font-size:26px;color:var(--d-muted);margin:0">to full deployment</p>
+    </div>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">21 / 22</p>
+</section>
+
+<section data-label="Thank You" data-speaker-notes="Close: feedback QR and the gift on the way out." style="background:radial-gradient(120% 90% at 70% 10%,rgba(0,178,169,.35),transparent 55%),radial-gradient(120% 90% at 15% 90%,rgba(0,94,184,.35),transparent 55%),#070B0A;color:var(--d-text);display:flex;flex-direction:row;align-items:center;gap:100px;box-sizing:border-box;padding:var(--pad-top) var(--pad-x) var(--pad-bottom);font-family:var(--body)">
+  <img src="brand/logo-white.png" alt="ProcessMiner" style="position:absolute;top:64px;left:120px;height:58px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:32px">
+    <h1 style="font-family:var(--display);font-weight:600;font-size:var(--t-hero);line-height:1;letter-spacing:-.01em;text-transform:uppercase;margin:0;color:#fff">Thank You</h1>
+    <p style="font-size:var(--t-body);line-height:1.55;color:var(--d-muted);margin:0;max-width:760px"><span style="text-wrap-mode: initial; color: var(--d-muted); font-size: 36px; font-family: var(--body); width: 858px; height: 155px">Before you go, please scan the code to provide feedback. We also have a gift for you as you leave.</span></p>
+  </div>
+  <div style="width:480px;flex-shrink:0;background:#fff;border-radius:16px;padding:40px;display:flex;flex-direction:column;align-items:center;gap:24px">
+    <div style="width:380px;height:380px"><image-slot id="feedback-qr" src="uploads/feedback_form_qr.png" shape="rounded" radius="12" fit="contain" placeholder="Drop feedback-form QR code"></image-slot></div>
+    <p style="font-family:var(--eyebrow);font-weight:400;font-size:var(--t-small);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin:0;text-align:center">Scan for quick feedback form</p>
+  </div>
+  <p style="position:absolute;bottom:44px;left:120px;font-size:var(--t-small);color:var(--d-muted);margin:0">The AI platform tomorrow's manufacturers run on.</p>
+  <p style="position:absolute;bottom:44px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--d-muted);margin:0">processminer.com</p>
+  <p style="position:absolute;bottom:76px;right:120px;font-family:var(--eyebrow);font-weight:400;font-size:15px;letter-spacing:.1em;color:var(--d-muted);margin:0">22 / 22</p>
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

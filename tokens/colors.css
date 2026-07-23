@@ -1,0 +1,49 @@
+/* PM 2.0 — Color tokens. Extracted from the Houston deck (July 2026 refresh).
+   This is a deliberate evolution of the original ProcessMiner brand palette:
+   cooler near-black surfaces, a two-tone teal/blue glow replacing the diagonal
+   green gradient, and a brighter, wider green ramp for dark-surface accents. */
+:root {
+  /* ---- Green ramp (brand/primary) ---- */
+  --pm2-green:        #00B74F;  /* primary action, brand mark, light-surface accents */
+  --pm2-green-bright:  #16D26A; /* dark-surface accent: headlines, dots, glows, big numbers */
+  --pm2-green-ink:     #00863A; /* dark-on-light accent: eyebrows, links, feature headings on white */
+  --pm2-mint:          #7DF0AD; /* lightest green: eyebrows/links ON dark surfaces */
+
+  /* ---- Secondary accents ---- */
+  --pm2-teal:          #00B2A9; /* data-infra icon color, secondary glow */
+  --pm2-blue:          #005EB8; /* controls/data-management icon color, secondary glow */
+  --pm2-red:           #E5484D; /* functional only: warnings, drift, out-of-range. Never decorative. */
+
+  /* ---- Dark surface (hero / feature slides) ---- */
+  --pm2-d-bg:          #070B0A; /* near-black base of the signature dark gradient */
+  --pm2-d-text:        #F3F7F5;
+  --pm2-d-muted:       #9DB0A8;
+  --pm2-d-panel:       rgba(255,255,255,.04);  /* dark card/panel fill */
+  --pm2-d-panel-strong:rgba(255,255,255,.06);  /* chip fill */
+  --pm2-d-line:        rgba(255,255,255,.10);  /* dark hairline border */
+  --pm2-d-line-strong: rgba(255,255,255,.16);  /* chip border */
+
+  /* ---- Light surface (content slides) ---- */
+  --pm2-ink:           #0B1512; /* primary text on light */
+  --pm2-ink-2:         #34423D; /* secondary text / subheads on light */
+  --pm2-muted:         #5C6B64; /* body copy on light */
+  --pm2-border:        #E4EAE7; /* card hairline on light */
+  --pm2-soft:          #F5F8F6; /* light page background */
+  --pm2-tint:          #EEF5F0; /* light recessed panel (vs. white card) */
+  --pm2-white:         #FFFFFF;
+
+  /* ---- Signature background: dark hero/feature gradient ----
+     Two soft radial glows (teal top-right, blue bottom-left) over near-black.
+     This is THE PM 2.0 background — use on every dark slide. */
+  --pm2-grad-dark-hero:
+    radial-gradient(120% 90% at 70% 10%, rgba(0,178,169,.35), transparent 55%),
+    radial-gradient(120% 90% at 15% 90%, rgba(0,94,184,.35), transparent 55%),
+    #070B0A;
+
+  /* ---- Elevation ---- */
+  --pm2-shadow-card: 0 1px 2px rgba(11,21,18,.06), 0 1px 3px rgba(11,21,18,.05);
+  --pm2-shadow-dark-panel: 0 8px 24px rgba(0,0,0,.5);
+  --pm2-shadow-glow-green: 0 0 22px rgba(0,217,95,.22);
+  --pm2-shadow-glow-teal: 0 0 22px rgba(0,178,169,.22);
+  --pm2-shadow-glow-blue: 0 0 22px rgba(89,169,246,.22);
+}

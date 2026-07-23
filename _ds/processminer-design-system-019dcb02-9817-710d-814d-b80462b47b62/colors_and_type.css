@@ -1,0 +1,239 @@
+/* ============================================================
+   ProcessMiner — Colors & Type Foundation
+   Single source of truth for design tokens.
+   Import this into any HTML file:
+     <link rel="stylesheet" href="colors_and_type.css">
+   ============================================================ */
+
+/* ---- Fonts ---------------------------------------------------
+   Manifold Extended / Manifold CF are commercial. We substitute:
+     · Michroma  → Manifold Extended (H1 display, ALL CAPS)
+     · Saira     → Manifold CF       (H2-H5 headings, labels)
+     · Inter     → Inter             (body / UI — exact match)
+   Swap the @font-face srcs if you license the real Manifold faces.
+--------------------------------------------------------------- */
+@font-face {
+  font-family: 'Michroma';
+  src: url('fonts/Michroma-Regular.ttf') format('truetype');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Saira';
+  src: url('fonts/Saira-VariableFont_wdth_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Brand palette ---- */
+  --pm-green:        #00B74F;   /* primary action, data, brand */
+  --pm-green-hover:  #009E43;   /* primary button hover */
+  --pm-green-dk:     #005926;   /* dark gradient endpoint */
+  --pm-green-dkst:   #06302C;   /* green gradient endpoint */
+  --pm-teal:         #00B2A9;   /* tertiary data, F&B accent */
+  --pm-blue:         #005EB8;   /* secondary data, UI chrome, active rows */
+  --pm-blue-lt:      #59A9F6;   /* blue gradient start */
+  --pm-red:          #E56A54;   /* warnings, out-of-range, above-target */
+  --pm-yellow:       #F5C832;   /* in-range / below-target */
+  --pm-gray:         #888780;   /* spec limits, axis labels, muted */
+  --pm-black:        #1A1A1A;   /* dark surface, text, button stroke */
+
+  /* ---- Neutrals / surfaces ---- */
+  --pm-white:        #FFFFFF;
+  --pm-surface-lt:   #F2F2F2;   /* light page background */
+  --pm-surface-card: #FFFFFF;   /* light card background */
+  --pm-surface-dk:   #1A1A1A;   /* dark panel background */
+  --pm-line-lt:      #E4E4E2;   /* hairline on light */
+  --pm-line-dk:      rgba(255,255,255,0.10); /* hairline on dark */
+
+  /* ---- Text roles ---- */
+  --pm-fg-lt:        #1A1A1A;   /* body on light */
+  --pm-fg-lt-2:      #56564F;   /* secondary text on light */
+  --pm-fg-lt-3:      #888780;   /* muted text on light */
+  --pm-fg-dk:        #FFFFFF;   /* body on dark */
+  --pm-fg-dk-2:      rgba(255,255,255,0.62); /* secondary on dark */
+  --pm-fg-dk-3:      rgba(255,255,255,0.38); /* muted on dark */
+
+  /* ---- Gradients ---- */
+  --pm-grad-dark:    linear-gradient(135deg, #1A1A1A 0%, #005926 100%); /* @kind color */
+  --pm-grad-green:   linear-gradient(135deg, #00B74F 0%, #06302C 100%); /* @kind color */
+  --pm-grad-teal-dk: linear-gradient(135deg, #007A6B 0%, #1A1A1A 100%); /* @kind color */
+  --pm-grad-teal-lt: linear-gradient(135deg, #A5DCD9 0%, #00B2A9 100%); /* @kind color */
+  --pm-grad-blue:    linear-gradient(135deg, #64C7C4 0%, #005EB8 100%); /* @kind color */
+  --pm-grad-blue-s:  linear-gradient(135deg, #59A9F6 0%, #005EB8 100%); /* @kind color */
+  --pm-grad-light:   linear-gradient(135deg, #DCFFEC 0%, #F2F2F2 100%); /* @kind color */
+
+  /* ---- Type families ---- */
+  --pm-font-display: 'Michroma', 'Arial Narrow', sans-serif;     /* ≈ Manifold Extended */
+  --pm-font-heading: 'Saira', 'Inter', sans-serif;               /* ≈ Manifold CF */
+  --pm-font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ---- Radii ---- */
+  --pm-r-sm:   8px;
+  --pm-r-md:   12px;
+  --pm-r-lg:   16px;   /* cards */
+  --pm-r-pill: 999px;  /* all buttons + chips */
+
+  /* ---- Spacing scale (4px base) ---- */
+  --pm-sp-1: 4px;
+  --pm-sp-2: 8px;
+  --pm-sp-3: 12px;
+  --pm-sp-4: 16px;
+  --pm-sp-5: 24px;
+  --pm-sp-6: 32px;
+  --pm-sp-7: 48px;
+  --pm-sp-8: 64px;
+  --pm-sp-9: 96px;
+
+  /* ---- Elevation ---- */
+  --pm-shadow-card: 0 2px 12px rgba(0,0,0,0.08);
+  --pm-shadow-pop:  0 8px 28px rgba(0,0,0,0.16);
+  --pm-shadow-dk:   0 4px 24px rgba(0,0,0,0.40);
+}
+
+/* ============================================================
+   Semantic type classes — apply directly or copy the rules.
+   ============================================================ */
+.pm-h1 {
+  font-family: var(--pm-font-display);
+  font-weight: 400;                 /* Michroma is single-weight; reads as Heavy */
+  font-size: 64px;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pm-h2 {
+  font-family: var(--pm-font-heading);
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+.pm-h3 {
+  font-family: var(--pm-font-body);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.25;
+}
+.pm-h4 {
+  font-family: var(--pm-font-body);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.46;
+}
+.pm-h5,
+.pm-eyebrow-lg {
+  font-family: var(--pm-font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pm-body {
+  font-family: var(--pm-font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.88;
+}
+.pm-body-sm {
+  font-family: var(--pm-font-body);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* Eyebrow / kicker label — the brand's signature small label */
+.pm-eyebrow {
+  font-family: var(--pm-font-heading);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pm-green);
+}
+.pm-mono {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   Buttons — always pill. Primary is always green.
+   ============================================================ */
+.pm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--pm-font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  padding: 13px 28px;
+  border-radius: var(--pm-r-pill);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .06s ease;
+  white-space: nowrap;
+}
+.pm-btn:active { transform: translateY(1px); }
+
+.pm-btn--primary { background: var(--pm-green); color: #fff; }
+.pm-btn--primary:hover { background: var(--pm-green-hover); }
+
+.pm-btn--secondary-dk { background: transparent; color: #fff; border-color: rgba(255,255,255,0.5); }
+.pm-btn--secondary-dk:hover { background: #fff; color: var(--pm-black); border-color: #fff; }
+
+.pm-btn--secondary-lt { background: #fff; color: var(--pm-black); border-color: var(--pm-black); }
+.pm-btn--secondary-lt:hover { background: var(--pm-black); color: #fff; }
+
+.pm-btn--tertiary { background: none; border: none; color: var(--pm-green); padding-left: 4px; padding-right: 4px; }
+.pm-btn--tertiary:hover { text-decoration: underline; }
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.pm-card {
+  background: var(--pm-surface-card);
+  border-radius: var(--pm-r-lg);
+  box-shadow: var(--pm-shadow-card);
+  padding: 24px;
+}
+.pm-card--dark {
+  background: var(--pm-surface-dk);
+  color: #fff;
+  box-shadow: var(--pm-shadow-dk);
+}
+.pm-card--gradient {
+  background: var(--pm-grad-dark);
+  color: #fff;
+}
+
+/* ============================================================
+   Chips / badges — pill, status-driven
+   ============================================================ */
+.pm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--pm-font-body);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--pm-r-pill);
+}
+.pm-chip--on    { background: var(--pm-green);  color: #fff; }
+.pm-chip--below { background: var(--pm-yellow); color: var(--pm-black); }
+.pm-chip--above { background: var(--pm-red);    color: #fff; }

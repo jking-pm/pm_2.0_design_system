@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/colors_and_type.css">
+<link rel="stylesheet" href="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/styles.css">
+<script src="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { margin:0; background:#e6e7e6; }
+</style>
+</helmet>
+
+<section style="padding:64px;display:flex;flex-wrap:wrap;gap:72px;align-items:flex-start;font-family:var(--pm-font-body);">
+
+  <div id="2a" style="position:relative;">
+    <div style="position:absolute;top:-48px;left:0;display:inline-flex;align-items:center;gap:10px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#56564f;">
+      <span style="background:var(--pm-black);color:#fff;padding:4px 12px;border-radius:999px;">2A</span>
+      <span>Dark Tradeshow Look · Traditional Loop · Original Topology</span>
+    </div>
+
+    <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(75% 95% at 88% 112%, rgba(0,183,79,.30) 0%, rgba(0,183,79,0) 58%), radial-gradient(55% 70% at 0% 0%, rgba(0,94,60,.20) 0%, transparent 62%), linear-gradient(150deg,#0b1210 0%,#0a0f0e 50%,#071009 100%);">
+
+      <!-- texture: dot grid, bottom-left -->
+      <div style="position:absolute;left:0;bottom:46px;width:640px;height:480px;background-image:radial-gradient(rgba(0,217,95,.55) 1.2px, transparent 1.3px);background-size:26px 26px;opacity:.10;-webkit-mask-image:radial-gradient(120% 120% at 0% 100%, #000 30%, transparent 72%);mask-image:radial-gradient(120% 120% at 0% 100%, #000 30%, transparent 72%);z-index:0;"></div>
+
+      <!-- header -->
+      <div style="position:absolute;left:120px;top:78px;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.18em;text-transform:uppercase;color:#00d95f;z-index:5;">In the Cloud or On-Prem</div>
+      <div style="position:absolute;left:118px;top:104px;font-family:var(--pm-font-display);font-weight:400;font-size:86px;letter-spacing:.02em;color:#fff;text-transform:uppercase;z-index:5;">Agnostic Platform</div>
+      <img src="assets/logomark-white.png" alt="ProcessMiner" style="position:absolute;right:96px;top:64px;width:132px;height:132px;object-fit:contain;z-index:5;">
+
+      <!-- connectors -->
+      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;z-index:1;" fill="none">
+        <defs>
+          <marker id="agN5" markerWidth="6" markerHeight="6" refX="4.3" refY="3" orient="auto"><path d="M1,0.7 L5.3,3 L1,5.3" stroke="#00d95f" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="agB5" markerWidth="6" markerHeight="6" refX="4.3" refY="3" orient="auto"><path d="M1,0.7 L5.3,3 L1,5.3" stroke="#59A9F6" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <filter id="pmGlow5" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- ===== data paths (green) — original topology ===== -->
+        <g stroke="#00d95f" stroke-width="2.5" stroke-linecap="round">
+          <!-- security -> dashboard -> operator -->
+          <path d="M901,350 L570,350" marker-end="url(#agN5)"/>
+          <path d="M450,350 L258,350" marker-end="url(#agN5)"/>
+          <!-- sensors -> historian -> pmagent -> security -->
+          <path d="M240,650 L367,650" marker-end="url(#agN5)"/>
+          <path d="M485,650 L622,650" marker-end="url(#agN5)"/>
+          <path d="M740,650 L883,650" marker-end="url(#agN5)"/>
+          <!-- security -> erp -> analyst -->
+          <path d="M901,830 L503,830" marker-end="url(#agN5)"/>
+          <path d="M385,830 L258,830" marker-end="url(#agN5)"/>
+        </g>
+
+        <!-- ===== closed-loop control paths (blue) ===== -->
+        <g stroke="#59A9F6" stroke-width="2.5" stroke-linecap="round">
+          <!-- option 1: security -> iot controller -->
+          <path d="M901,505 L570,505" marker-end="url(#agB5)"/>
+          <!-- iot controller -> modbus wire -> process sensors -->
+          <path d="M450,505 L190,505 L190,580" marker-end="url(#agB5)"/>
+          <!-- option 2: security -> pmagent -->
+          <path d="M901,560 L690,560 L690,580" marker-end="url(#agB5)"/>
+        </g>
+
+        <!-- ===== traditional closed loop (glowing ring) ===== -->
+        <circle cx="1450" cy="645" r="255" stroke="rgba(0,217,95,.12)" stroke-width="16"/>
+        <circle cx="1450" cy="645" r="255" stroke="#00d95f" stroke-width="3" opacity="0.9" filter="url(#pmGlow5)"/>
+        <g fill="#00d95f" filter="url(#pmGlow5)">
+          <path transform="translate(1561,415) rotate(25.7)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1699,588) rotate(77.2)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1649,804) rotate(128.6)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1450,900) rotate(180)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1251,804) rotate(231.4)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1201,588) rotate(-77.2)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1339,415) rotate(-25.7)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+        </g>
+      </svg>
+
+      <!-- ===== plant floor card ===== -->
+      <div style="position:absolute;left:80px;top:230px;width:800px;height:740px;border-radius:20px;background:rgba(255,255,255,0.035);border:1px solid rgba(0,217,95,0.26);z-index:0;"></div>
+      <div style="position:absolute;left:114px;top:252px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:#00d95f;z-index:3;">Plant Floor — OT / On-Prem</div>
+
+      <!-- operator -->
+      <div style="position:absolute;left:144px;top:304px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="hard-hat" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:408px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Operator</div>
+
+      <!-- dashboard -->
+      <div style="position:absolute;left:454px;top:304px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="layout-dashboard" width="42" height="42"></i></div>
+      <div style="position:absolute;left:390px;top:408px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:#fff;z-index:3;">ProcessMiner Dashboard</div>
+
+      <!-- iot controller (control · blue) -->
+      <div style="position:absolute;left:454px;top:459px;width:92px;height:92px;border-radius:50%;background:#0d1216;border:2.5px solid #59A9F6;box-shadow:0 0 22px rgba(89,169,246,.22), inset 0 0 14px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="cpu" width="42" height="42"></i></div>
+      <div style="position:absolute;left:390px;top:563px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">IoT Controller</div>
+
+      <!-- process sensors -->
+      <div style="position:absolute;left:144px;top:604px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="gauge" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:708px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Process Sensors</div>
+
+      <!-- historian -->
+      <div style="position:absolute;left:389px;top:604px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="database" width="40" height="40"></i></div>
+      <div style="position:absolute;left:340px;top:708px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Historian (SCADA)</div>
+
+      <!-- pmagent (control target · blue) -->
+      <div style="position:absolute;left:644px;top:604px;width:92px;height:92px;border-radius:22px;background:#0d1216;border:2.5px solid #59A9F6;box-shadow:0 0 22px rgba(89,169,246,.22), inset 0 0 14px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="server" width="42" height="42"></i></div>
+      <div style="position:absolute;left:595px;top:708px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:#fff;z-index:3;">PMAgent (Windows VM)</div>
+
+      <!-- erp -->
+      <div style="position:absolute;left:389px;top:784px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="network" width="40" height="40"></i></div>
+      <div style="position:absolute;left:340px;top:888px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">ERP Integration</div>
+
+      <!-- analyst -->
+      <div style="position:absolute;left:144px;top:784px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="user-round" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:888px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Analyst</div>
+
+      <!-- ===== connection labels ===== -->
+      <div style="position:absolute;left:580px;top:480px;width:320px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8cc6ff;z-index:4;">Closed-Loop In Cloud</div>
+      <div style="position:absolute;left:610px;top:536px;width:290px;text-align:center;white-space:nowrap;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8cc6ff;z-index:4;">Closed Loop On-Prem</div>
+      <div style="position:absolute;left:200px;top:522px;width:245px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8cc6ff;z-index:4;">Modbus TCP · RS-485 · 4–20 mA</div>
+      <div style="position:absolute;left:738px;top:626px;width:160px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Real-Time</div>
+      <div style="position:absolute;left:738px;top:660px;width:160px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Process Data</div>
+      <div style="position:absolute;left:600px;top:804px;width:300px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Analytics data · API</div>
+
+      <!-- ===== security spine ===== -->
+      <div style="position:absolute;left:905px;top:300px;width:64px;height:690px;border-radius:32px;background:linear-gradient(180deg,#00c357 0%,#00893c 100%);box-shadow:0 0 34px rgba(0,183,79,.45);display:flex;align-items:center;justify-content:center;z-index:2;">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--pm-font-heading);font-weight:600;font-size:28px;letter-spacing:.30em;color:#fff;text-transform:uppercase;">Security</span>
+      </div>
+      <div style="position:absolute;left:903px;top:266px;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:0 0 24px rgba(0,217,95,.4);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="shield-check" width="36" height="36"></i></div>
+
+      <!-- center diamond -->
+      <div style="position:absolute;left:1330px;top:525px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle, rgba(0,217,95,.22) 0%, rgba(0,217,95,0) 68%);z-index:2;"></div>
+      <img src="assets/logomark-green.png" alt="" style="position:absolute;left:1367px;top:562px;width:166px;height:166px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(0,217,95,.5));z-index:3;">
+
+      <!-- 12:00 real-time prediction -->
+      <div style="position:absolute;left:1398px;top:338px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="eye" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1330px;top:298px;width:240px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Real-Time Prediction</div>
+
+      <!-- 1:40 root cause analysis -->
+      <div style="position:absolute;left:1597px;top:434px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="search-check" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1721px;top:462px;width:190px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Root Cause Analysis</div>
+
+      <!-- 3:20 process monitoring -->
+      <div style="position:absolute;left:1647px;top:650px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="binoculars" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1769px;top:678px;width:148px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Process Monitoring</div>
+
+      <!-- 5:00 in-depth analysis -->
+      <div style="position:absolute;left:1509px;top:823px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="bar-chart-3" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1471px;top:939px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">In-Depth Analysis</div>
+
+      <!-- 7:00 control loop optimization -->
+      <div style="position:absolute;left:1287px;top:823px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="crosshair" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1229px;top:939px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Control Loop Optimization</div>
+
+      <!-- 9:00 autonomous closed-loop (hero node) -->
+      <div style="position:absolute;left:1144px;top:644px;width:116px;height:116px;border-radius:50%;background:linear-gradient(135deg,#00B74F 0%,#00893c 100%);border:2.5px solid #7dffb0;box-shadow:0 0 34px rgba(0,217,95,.55);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="cog" width="56" height="56"></i></div>
+      <div style="position:absolute;left:972px;top:678px;width:160px;text-align:right;font-family:var(--pm-font-heading);font-weight:800;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#7dffb0;z-index:3;">Autonomous Closed-Loop</div>
+
+      <!-- 10:20 actionable recommendations -->
+      <div style="position:absolute;left:1199px;top:434px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="list-checks" width="48" height="48"></i></div>
+      <div style="position:absolute;left:981px;top:452px;width:200px;text-align:right;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Actionable Recommendations</div>
+
+      <!-- footer -->
+      <div style="position:absolute;left:0;bottom:0;width:1920px;height:46px;background:linear-gradient(90deg,#005926 0%,#00B74F 60%,#00c357 100%);display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;z-index:6;">
+        <span style="color:#fff;font-size:16px;font-weight:600;letter-spacing:.02em;">processminer.ai</span>
+        <span style="color:rgba(255,255,255,.92);font-size:13px;">© 2026 Confidential and Proprietary to ProcessMiner Inc. All rights reserved.</span>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this._icons(0); }
+  componentDidUpdate() { this._icons(0); }
+  _icons(tries) {
+    if (window.lucide && window.lucide.createIcons) {
+      try { window.lucide.createIcons(); } catch (e) {}
+    } else if (tries < 40) {
+      setTimeout(() => this._icons(tries + 1), 150);
+    }
+  }
+}
+
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "Agnostic Platform - 2A";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…}. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: ≥2 visible non-fixed children, each with authored px width
+  // AND height, all within ±2px of each other. Off unless the page opts in
+  // via data-om-multi-frame on the stop element — guards against card grids
+  // and pricing tables that match the geometry but aren't separate canvases.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var cands = [];
+    for (var k = 0; k < el.children.length; k++) {
+      var ch = el.children[k];
+      var cs; try { cs = getComputedStyle(ch); } catch (e) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+      var rc = rectOf(ch);
+      if (rc.width < 2 || rc.height < 2) continue;
+      if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+      cands.push(rc);
+    }
+    if (cands.length >= 2) {
+      var w0 = cands[0].width, h0 = cands[0].height, ok = true;
+      for (var q = 1; q < cands.length; q++)
+        if (Math.abs(cands[q].width - w0) > 2 || Math.abs(cands[q].height - h0) > 2) ok = false;
+      if (ok) return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (__m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>

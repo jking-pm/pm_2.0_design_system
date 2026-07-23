@@ -1,0 +1,31 @@
+<!-- @dsCard group="Components" viewport="700x360" subtitle="Chip, IconBadge, EyebrowLabel, FeatureCard, StatBlock, SlideFooter, Logo" name="Core Primitives" -->
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="../../_ds_bundle.js"></script>
+<div id="root" style="background:var(--pm2-grad-dark-hero);padding:24px;box-sizing:border-box"></div>
+<script type="text/babel">
+  const { Chip, IconBadge, EyebrowLabel, FeatureCard, StatBlock, Logo } = window.PM2DesignSystem || {};
+  function Demo() {
+    React.useEffect(() => { window.lucide && window.lucide.createIcons(); }, []);
+    return (
+      <div style={{display:'flex',flexDirection:'column',gap:20,fontFamily:'var(--pm2-font-body)'}}>
+        <Logo variant="white" height={28} />
+        <EyebrowLabel tone="dark">Real-Time Prediction</EyebrowLabel>
+        <div style={{display:'flex',gap:12}}>
+          <IconBadge icon="database" color="teal" size={48} />
+          <IconBadge icon="eye" color="green" size={48} />
+          <IconBadge icon="sliders-horizontal" color="blue" size={48} />
+          <Chip label="Deploy in Minutes" />
+        </div>
+        <div style={{display:'flex',gap:16}}>
+          <div style={{flex:1}}><FeatureCard number="01" title="Monitoring" body="Live operating conditions and deviations." tone="dark" /></div>
+          <div style={{flex:1,background:'#0b100e',padding:20,borderRadius:16}}><StatBlock value="25%" label="Less chemistry" sublabel="vs. operator baseline" /></div>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>

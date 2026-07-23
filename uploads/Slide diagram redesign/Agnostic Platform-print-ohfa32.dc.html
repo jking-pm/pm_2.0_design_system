@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/colors_and_type.css">
+<link rel="stylesheet" href="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/styles.css">
+<script src="_ds/processminer-design-system-019dcb02-9817-710d-814d-b80462b47b62/_ds_bundle.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body { margin:0; background:#e6e7e6; }
+</style>
+</helmet>
+
+<section style="padding:64px;display:flex;flex-wrap:wrap;gap:72px;align-items:flex-start;font-family:var(--pm-font-body);">
+
+  <div id="2a" style="position:relative;">
+    <div style="position:absolute;top:-48px;left:0;display:inline-flex;align-items:center;gap:10px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#56564f;">
+      <span style="background:var(--pm-black);color:#fff;padding:4px 12px;border-radius:999px;">2A</span>
+      <span>Dark Tradeshow Look · Traditional Loop · Original Topology</span>
+    </div>
+
+    <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(75% 95% at 88% 112%, rgba(0,183,79,.30) 0%, rgba(0,183,79,0) 58%), radial-gradient(55% 70% at 0% 0%, rgba(0,94,60,.20) 0%, transparent 62%), linear-gradient(150deg,#0b1210 0%,#0a0f0e 50%,#071009 100%);">
+
+      <!-- texture: dot grid, bottom-left -->
+      <div style="position:absolute;left:0;bottom:46px;width:640px;height:480px;background-image:radial-gradient(rgba(0,217,95,.55) 1.2px, transparent 1.3px);background-size:26px 26px;opacity:.10;-webkit-mask-image:radial-gradient(120% 120% at 0% 100%, #000 30%, transparent 72%);mask-image:radial-gradient(120% 120% at 0% 100%, #000 30%, transparent 72%);z-index:0;"></div>
+
+      <!-- header -->
+      <div style="position:absolute;left:120px;top:78px;font-family:var(--pm-font-heading);font-weight:600;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:#00d95f;z-index:5;">In the Cloud or On-Prem</div>
+      <div style="position:absolute;left:118px;top:104px;font-family:var(--pm-font-display);font-weight:400;font-size:86px;letter-spacing:.02em;color:#fff;text-transform:uppercase;z-index:5;">Agnostic Platform</div>
+      <img src="assets/logomark-white.png" alt="ProcessMiner" style="position:absolute;right:96px;top:64px;width:132px;height:132px;object-fit:contain;z-index:5;">
+
+      <!-- connectors -->
+      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;z-index:1;" fill="none">
+        <defs>
+          <marker id="agN5" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" stroke="#00d95f" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="agB5" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" stroke="#59A9F6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <filter id="pmGlow5" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- ===== data paths (green) — original topology ===== -->
+        <g stroke="#00d95f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 9">
+          <!-- security -> dashboard -> operator -->
+          <path d="M901,420 L556,420" marker-end="url(#agN5)"/>
+          <path d="M450,420 L244,420" marker-end="url(#agN5)"/>
+          <!-- sensors -> historian -> pmagent -> security -->
+          <path d="M240,720 L381,720" marker-end="url(#agN5)"/>
+          <path d="M485,720 L636,720" marker-end="url(#agN5)"/>
+          <path d="M740,720 L897,720" marker-end="url(#agN5)"/>
+          <!-- security -> erp -> analyst -->
+          <path d="M901,900 L489,900" marker-end="url(#agN5)"/>
+          <path d="M385,900 L244,900" marker-end="url(#agN5)"/>
+        </g>
+
+        <!-- ===== closed-loop control paths (blue) ===== -->
+        <g stroke="#59A9F6" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 9">
+          <!-- option 1: security -> iot controller -->
+          <path d="M901,575 L556,575" marker-end="url(#agB5)"/>
+          <!-- iot controller -> modbus wire -> process sensors -->
+          <path d="M450,575 L190,575 L190,664" marker-end="url(#agB5)"/>
+          <!-- option 2: security -> pmagent -->
+          <path d="M901,630 L690,630 L690,664" marker-end="url(#agB5)"/>
+        </g>
+
+        <!-- ===== traditional closed loop (glowing ring) ===== -->
+        <circle cx="1450" cy="645" r="255" stroke="rgba(0,217,95,.12)" stroke-width="16"/>
+        <circle cx="1450" cy="645" r="255" stroke="#00d95f" stroke-width="3" opacity="0.9" filter="url(#pmGlow5)"/>
+        <g fill="#00d95f" filter="url(#pmGlow5)">
+          <path transform="translate(1561,415) rotate(25.7)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1699,588) rotate(77.2)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1649,804) rotate(128.6)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1450,900) rotate(180)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1251,804) rotate(231.4)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1201,588) rotate(-77.2)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+          <path transform="translate(1339,415) rotate(-25.7)" d="M-8,-6.5 L9,0 L-8,6.5 Z"/>
+        </g>
+      </svg>
+
+      <!-- ===== plant floor card ===== -->
+      <div style="position:absolute;left:80px;top:300px;width:800px;height:690px;border-radius:20px;background:rgba(255,255,255,0.035);border:1px solid rgba(0,217,95,0.26);z-index:0;"></div>
+      <div style="position:absolute;left:114px;top:322px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:#00d95f;z-index:3;">Plant Floor — OT / On-Prem</div>
+
+      <!-- operator -->
+      <div style="position:absolute;left:144px;top:374px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="hard-hat" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:478px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Operator</div>
+
+      <!-- dashboard -->
+      <div style="position:absolute;left:454px;top:374px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="layout-dashboard" width="42" height="42"></i></div>
+      <div style="position:absolute;left:390px;top:478px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:#fff;z-index:3;">ProcessMiner Dashboard</div>
+
+      <!-- iot controller (control · blue) -->
+      <div style="position:absolute;left:454px;top:529px;width:92px;height:92px;border-radius:50%;background:#0d1216;border:2.5px solid #59A9F6;box-shadow:0 0 22px rgba(89,169,246,.22), inset 0 0 14px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="cpu" width="42" height="42"></i></div>
+      <div style="position:absolute;left:390px;top:633px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">IoT Controller</div>
+
+      <!-- process sensors -->
+      <div style="position:absolute;left:144px;top:674px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="gauge" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:778px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Process Sensors</div>
+
+      <!-- historian -->
+      <div style="position:absolute;left:389px;top:674px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="database" width="40" height="40"></i></div>
+      <div style="position:absolute;left:340px;top:778px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Historian (SCADA)</div>
+
+      <!-- pmagent (control target · blue) -->
+      <div style="position:absolute;left:644px;top:674px;width:92px;height:92px;border-radius:22px;background:#0d1216;border:2.5px solid #59A9F6;box-shadow:0 0 22px rgba(89,169,246,.22), inset 0 0 14px rgba(89,169,246,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#8cc6ff;"><i data-lucide="server" width="42" height="42"></i></div>
+      <div style="position:absolute;left:595px;top:778px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.2;text-transform:uppercase;color:#fff;z-index:3;">PMAgent (Windows VM)</div>
+
+      <!-- erp -->
+      <div style="position:absolute;left:389px;top:854px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="network" width="40" height="40"></i></div>
+      <div style="position:absolute;left:340px;top:958px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">ERP Integration</div>
+
+      <!-- analyst -->
+      <div style="position:absolute;left:144px;top:854px;width:92px;height:92px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 22px rgba(0,217,95,.22), inset 0 0 14px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="user-round" width="42" height="42"></i></div>
+      <div style="position:absolute;left:100px;top:958px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Analyst</div>
+
+      <!-- ===== connection labels ===== -->
+      <div style="position:absolute;left:580px;top:550px;width:320px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8cc6ff;z-index:4;">Closed-loop control · Option 1</div>
+      <div style="position:absolute;left:610px;top:606px;width:290px;text-align:center;white-space:nowrap;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8cc6ff;z-index:4;">Closed-loop control · Option 2</div>
+      <div style="position:absolute;left:200px;top:592px;width:245px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8cc6ff;z-index:4;">Modbus TCP · RS-485 · 4–20 mA</div>
+      <div style="position:absolute;left:738px;top:680px;width:160px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:#6fe8a3;z-index:4;">Real-time process data</div>
+      <div style="position:absolute;left:600px;top:874px;width:300px;text-align:center;font-size:13.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6fe8a3;z-index:4;">Analytics data · API</div>
+
+      <!-- ===== security spine ===== -->
+      <div style="position:absolute;left:905px;top:300px;width:64px;height:690px;border-radius:32px;background:linear-gradient(180deg,#00c357 0%,#00893c 100%);box-shadow:0 0 34px rgba(0,183,79,.45);display:flex;align-items:center;justify-content:center;z-index:2;">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--pm-font-heading);font-weight:600;font-size:28px;letter-spacing:.30em;color:#fff;text-transform:uppercase;">Security</span>
+      </div>
+      <div style="position:absolute;left:903px;top:266px;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:0 0 24px rgba(0,217,95,.4);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="shield-check" width="36" height="36"></i></div>
+
+      <!-- ===== platform loop ===== -->
+      <div style="position:absolute;left:1180px;top:228px;width:540px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.15em;text-transform:uppercase;color:#00d95f;z-index:3;">ProcessMiner Platform — Cloud or On-Prem</div>
+
+      <!-- center diamond -->
+      <div style="position:absolute;left:1330px;top:525px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle, rgba(0,217,95,.22) 0%, rgba(0,217,95,0) 68%);z-index:2;"></div>
+      <img src="assets/logomark-green.png" alt="" style="position:absolute;left:1367px;top:562px;width:166px;height:166px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(0,217,95,.5));z-index:3;">
+
+      <!-- 12:00 real-time prediction -->
+      <div style="position:absolute;left:1398px;top:338px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="eye" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1330px;top:298px;width:240px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;color:#fff;z-index:3;">Real-Time Prediction</div>
+
+      <!-- 1:40 root cause analysis -->
+      <div style="position:absolute;left:1597px;top:434px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="search-check" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1721px;top:462px;width:190px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Root Cause Analysis</div>
+
+      <!-- 3:20 process monitoring -->
+      <div style="position:absolute;left:1647px;top:650px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="binoculars" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1769px;top:678px;width:148px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Process Monitoring</div>
+
+      <!-- 5:00 in-depth analysis -->
+      <div style="position:absolute;left:1509px;top:823px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="bar-chart-3" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1471px;top:939px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">In-Depth Analysis</div>
+
+      <!-- 7:00 control loop optimization -->
+      <div style="position:absolute;left:1287px;top:823px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="crosshair" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1229px;top:939px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Control Loop Optimization</div>
+
+      <!-- 9:00 autonomous closed-loop (hero node) -->
+      <div style="position:absolute;left:1144px;top:644px;width:116px;height:116px;border-radius:50%;background:linear-gradient(135deg,#00B74F 0%,#00893c 100%);border:2.5px solid #7dffb0;box-shadow:0 0 34px rgba(0,217,95,.55);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="cog" width="56" height="56"></i></div>
+      <div style="position:absolute;left:972px;top:678px;width:160px;text-align:right;font-family:var(--pm-font-heading);font-weight:800;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#7dffb0;z-index:3;">Autonomous Closed-Loop</div>
+
+      <!-- 10:20 actionable recommendations -->
+      <div style="position:absolute;left:1199px;top:434px;width:104px;height:104px;border-radius:50%;background:#0d1712;border:2.5px solid #00d95f;box-shadow:0 0 26px rgba(0,217,95,.3), inset 0 0 16px rgba(0,217,95,.10);display:flex;align-items:center;justify-content:center;z-index:3;color:#58f094;"><i data-lucide="list-checks" width="48" height="48"></i></div>
+      <div style="position:absolute;left:981px;top:452px;width:200px;text-align:right;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;color:#fff;z-index:3;">Actionable Recommendations</div>
+
+      <!-- footer -->
+      <div style="position:absolute;left:0;bottom:0;width:1920px;height:46px;background:linear-gradient(90deg,#005926 0%,#00B74F 60%,#00c357 100%);display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;z-index:6;">
+        <span style="color:#fff;font-size:16px;font-weight:600;letter-spacing:.02em;">processminer.ai</span>
+        <span style="color:rgba(255,255,255,.92);font-size:13px;">© 2026 Confidential and Proprietary to ProcessMiner Inc. All rights reserved.</span>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<section style="padding:64px;display:flex;flex-wrap:wrap;gap:72px;align-items:flex-start;background:#e6e7e6;font-family:var(--pm-font-body);">
+
+  <div id="1c" style="position:relative;">
+    <div style="position:absolute;top:-48px;left:0;display:inline-flex;align-items:center;gap:10px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#56564f;">
+      <span style="background:var(--pm-black);color:#fff;padding:4px 12px;border-radius:999px;">1C</span>
+      <span>Dark · Grouped Plant Floor (Hybrid of 1A + 1B)</span>
+    </div>
+
+    <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#1A1A1A 0%,#12261a 55%,#005926 140%);">
+
+      <!-- header -->
+      <div style="position:absolute;left:120px;top:78px;font-family:var(--pm-font-heading);font-weight:600;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--pm-green);z-index:5;">In the Cloud or On-Prem</div>
+      <div style="position:absolute;left:118px;top:104px;font-family:var(--pm-font-display);font-weight:400;font-size:86px;letter-spacing:.02em;color:#fff;text-transform:uppercase;z-index:5;">Agnostic Platform</div>
+      <img src="assets/logomark-white.png" alt="ProcessMiner" style="position:absolute;right:96px;top:64px;width:132px;height:132px;object-fit:contain;z-index:5;">
+
+      <!-- connectors -->
+      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;z-index:1;" fill="none">
+        <defs>
+          <marker id="agN3" markerWidth="6" markerHeight="6" refX="4.3" refY="3" orient="auto"><path d="M1,0.7 L5.3,3 L1,5.3" stroke="#00d95f" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="agB3" markerWidth="6" markerHeight="6" refX="4.3" refY="3" orient="auto"><path d="M1,0.7 L5.3,3 L1,5.3" stroke="#ffffff" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <filter id="pmGlow3" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- VERTICAL internal plant-floor arrows: OT data + control chain (left column) -->
+        <g stroke="#00d95f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 9">
+          <path d="M179,482 L179,538" marker-end="url(#agN3)"/>
+          <path d="M179,622 L179,678" marker-end="url(#agN3)"/>
+          <path d="M179,762 L179,818" marker-end="url(#agN3)"/>
+        </g>
+
+        <!-- right column grouping bracket (consumers / business) -->
+        <path d="M546,440 L546,860" stroke="#00d95f" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1.5 8" opacity="0.4"/>
+        <g fill="#00d95f" opacity="0.55"><circle cx="546" cy="440" r="4"/><circle cx="546" cy="650" r="4"/><circle cx="546" cy="860" r="4"/></g>
+
+        <!-- block-to-block crossings over the security spine -->
+        <g stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 9">
+          <path d="M1018,400 L900,400" stroke="#00d95f" marker-end="url(#agN3)"/>
+          <path d="M900,560 L1018,560" stroke="#00d95f" marker-end="url(#agN3)"/>
+          <path d="M1018,720 L900,720" stroke="#00d95f" marker-end="url(#agN3)"/>
+          <path d="M1018,880 L900,880" stroke="#ffffff" marker-end="url(#agB3)"/>
+        </g>
+
+        <!-- glowing green loop connecting the six platform capabilities -->
+        <g stroke="#00d95f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.92" filter="url(#pmGlow3)">
+          <path d="M1342,646 L1182,646"/>
+          <path d="M1129,588 L1129,522"/>
+          <path d="M1182,464 L1342,464"/>
+          <path d="M1448,464 L1608,464"/>
+          <path d="M1661,522 L1661,588"/>
+          <path d="M1608,646 L1448,646"/>
+        </g>
+      </svg>
+
+      <!-- left card: plant floor (expanded) -->
+      <div style="position:absolute;left:80px;top:300px;width:802px;height:690px;border-radius:20px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.12);z-index:2;"></div>
+      <div style="position:absolute;left:114px;top:322px;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.13em;text-transform:uppercase;color:#ffffff;z-index:3;">Plant Floor — OT / On-Prem</div>
+      <div style="position:absolute;left:117px;top:372px;font-family:var(--pm-font-heading);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,217,95,.7);z-index:3;">Data &amp; Control Path</div>
+      <div style="position:absolute;left:483px;top:372px;font-family:var(--pm-font-heading);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,217,95,.7);z-index:3;">Interfaces &amp; Personnel</div>
+
+      <!-- LEFT COLUMN: vertical chain -->
+      <div style="position:absolute;left:151px;top:412px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="gauge" width="28" height="28"></i></div>
+      <div style="position:absolute;left:234px;top:412px;width:170px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Process Sensors</div>
+
+      <div style="position:absolute;left:151px;top:552px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="database" width="26" height="26"></i></div>
+      <div style="position:absolute;left:234px;top:552px;width:170px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Historian (SCADA)</div>
+
+      <div style="position:absolute;left:151px;top:692px;width:56px;height:56px;border-radius:14px;background:var(--pm-blue);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="server" width="28" height="28"></i></div>
+      <div style="position:absolute;left:234px;top:692px;width:170px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;line-height:1.15;color:#fff;z-index:3;">PMAgent (Windows VM)</div>
+
+      <div style="position:absolute;left:151px;top:832px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.08);border:1.5px solid var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="cpu" width="27" height="27"></i></div>
+      <div style="position:absolute;left:234px;top:832px;width:170px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">IoT Controller</div>
+
+      <!-- RIGHT COLUMN: grouped consumers -->
+      <div style="position:absolute;left:518px;top:412px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="hard-hat" width="28" height="28"></i></div>
+      <div style="position:absolute;left:600px;top:412px;width:210px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Operator</div>
+
+      <div style="position:absolute;left:518px;top:552px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="monitor" width="28" height="28"></i></div>
+      <div style="position:absolute;left:600px;top:552px;width:210px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;line-height:1.15;color:#fff;z-index:3;">ProcessMiner Dashboard</div>
+
+      <div style="position:absolute;left:518px;top:692px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="network" width="26" height="26"></i></div>
+      <div style="position:absolute;left:600px;top:692px;width:210px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">ERP Integration</div>
+
+      <div style="position:absolute;left:518px;top:832px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="user-round" width="28" height="28"></i></div>
+      <div style="position:absolute;left:600px;top:832px;width:210px;height:56px;display:flex;align-items:center;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Analyst</div>
+
+      <!-- security spine (centered on the slide) -->
+      <div style="position:absolute;left:930px;top:302px;width:60px;height:688px;border-radius:30px;background:linear-gradient(180deg,#00c357 0%,#00893c 100%);box-shadow:0 8px 26px rgba(0,183,79,.34);display:flex;align-items:center;justify-content:center;z-index:2;">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--pm-font-heading);font-weight:600;font-size:28px;letter-spacing:.30em;color:#fff;text-transform:uppercase;">Security</span>
+      </div>
+      <div style="position:absolute;left:926px;top:302px;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:var(--pm-shadow-card);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="shield-check" width="36" height="36"></i></div>
+
+      <!-- crossing labels (kept clear of the Security spine) -->
+      <div style="position:absolute;left:884px;top:410px;width:44px;height:140px;display:flex;align-items:center;justify-content:center;z-index:4;"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.02em;color:#d9f6e5;text-shadow:0 1px 4px rgba(0,0,0,.6);">Real-time process data</span></div>
+      <div style="position:absolute;left:992px;top:570px;width:44px;height:140px;display:flex;align-items:center;justify-content:center;z-index:4;"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.02em;color:#d9f6e5;text-shadow:0 1px 4px rgba(0,0,0,.6);">Analytics data · API</span></div>
+      <div style="position:absolute;left:992px;top:790px;width:44px;height:180px;display:flex;align-items:center;justify-content:center;z-index:4;"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:1.3;font-weight:700;letter-spacing:.02em;color:#ffffff;text-shadow:0 1px 4px rgba(0,0,0,.6);">Closed-loop control</span></div>
+
+      <!-- right card: platform (same size as left card, mirrored margin) -->
+      <div style="position:absolute;left:1038px;top:300px;width:802px;height:690px;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);z-index:2;"></div>
+      <div style="position:absolute;left:1067px;top:324px;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.13em;text-transform:uppercase;color:#ffffff;z-index:3;">ProcessMiner Platform — Cloud or On-Prem</div>
+
+      <!-- capability grid -->
+      <div style="position:absolute;left:1083px;top:414px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="trending-up" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1046px;top:522px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Real-Time Prediction</div>
+
+      <div style="position:absolute;left:1349px;top:414px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="search-check" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1312px;top:522px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Root Cause Analysis</div>
+
+      <div style="position:absolute;left:1615px;top:414px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="eye" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1578px;top:522px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Process Monitoring</div>
+
+      <div style="position:absolute;left:1083px;top:596px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="bar-chart-3" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1046px;top:704px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">In-Depth Analysis</div>
+
+      <div style="position:absolute;left:1349px;top:596px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="crosshair" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1312px;top:704px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Control Loop Optimization</div>
+
+      <div style="position:absolute;left:1615px;top:596px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="list-checks" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1578px;top:704px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Actionable Recommendations</div>
+
+      <!-- autonomous closed-loop hero -->
+      <div style="position:absolute;left:1067px;top:812px;width:744px;height:120px;border-radius:16px;background:linear-gradient(135deg,#00B74F 0%,#06302C 120%);display:flex;align-items:center;gap:28px;padding:0 36px;box-sizing:border-box;z-index:3;box-shadow:0 8px 24px rgba(0,89,38,.4);">
+        <div style="width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex:none;color:#fff;"><i data-lucide="cog" width="42" height="42"></i></div>
+        <div>
+          <div style="font-family:var(--pm-font-heading);font-weight:700;font-size:26px;letter-spacing:.05em;text-transform:uppercase;color:#fff;">Autonomous Closed-Loop</div>
+          <div style="font-family:var(--pm-font-body);font-weight:400;font-size:17px;color:rgba(255,255,255,.85);margin-top:4px;">Sense → predict → recommend → act, continuously</div>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div style="position:absolute;left:0;bottom:0;width:1920px;height:46px;background:linear-gradient(90deg,#005926 0%,#00B74F 60%,#00c357 100%);display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;z-index:6;">
+        <span style="color:#fff;font-size:16px;font-weight:600;letter-spacing:.02em;">processminer.ai</span>
+        <span style="color:rgba(255,255,255,.92);font-size:13px;">© 2026 Confidential and Proprietary to ProcessMiner Inc. All rights reserved.</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="1a" style="position:relative;">
+    <div style="position:absolute;top:-48px;left:0;display:inline-flex;align-items:center;gap:10px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#56564f;">
+      <span style="background:var(--pm-green);color:#fff;padding:4px 12px;border-radius:999px;">1A</span>
+      <span>Light · Flow Ring</span>
+    </div>
+
+    <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(120% 120% at 82% 20%, #ffffff 0%, #eef0ef 55%, #e6e8e6 100%);">
+
+      <!-- header -->
+      <div style="position:absolute;left:120px;top:78px;font-family:var(--pm-font-heading);font-weight:600;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--pm-green);z-index:5;">In the Cloud or On-Prem</div>
+      <div style="position:absolute;left:118px;top:104px;font-family:var(--pm-font-display);font-weight:400;font-size:86px;letter-spacing:.02em;color:var(--pm-black);text-transform:uppercase;z-index:5;">Agnostic Platform</div>
+      <img src="assets/logomark-green.png" alt="ProcessMiner" style="position:absolute;right:96px;top:64px;width:132px;height:132px;object-fit:contain;z-index:5;">
+
+      <!-- zone tags -->
+      <div style="position:absolute;left:120px;top:322px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:#56564f;z-index:5;">Plant Floor — OT / On-Prem</div>
+
+      <!-- ===================== connectors ===================== -->
+      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;z-index:1;" fill="none">
+        <defs>
+          <marker id="agN" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" stroke="#00B74F" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="agB" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" stroke="#005EB8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        </defs>
+        <g stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 9">
+          <!-- internal plant flow (green) -->
+          <path d="M202,620 L202,660" stroke="#00B74F"/>
+          <path d="M262,560 L522,560" stroke="#00B74F" marker-end="url(#agN)"/>
+          <path d="M530,400 L640,400" stroke="#00B74F" marker-end="url(#agN)"/>
+          <path d="M530,880 L640,880" stroke="#00B74F" marker-end="url(#agN)"/>
+          <!-- actuation to process (blue) -->
+          <path d="M530,720 L262,720" stroke="#005EB8" marker-end="url(#agB)"/>
+          <!-- cross-security (rail at x1150) -->
+          <path d="M1150,400 L642,400" stroke="#00B74F" marker-end="url(#agN)"/>
+          <path d="M642,560 L1150,560" stroke="#00B74F" marker-end="url(#agN)"/>
+          <path d="M1150,720 L642,720" stroke="#005EB8" marker-end="url(#agB)"/>
+          <path d="M720,720 C 702,660 692,602 644,572" stroke="#005EB8" marker-end="url(#agB)"/>
+          <path d="M1150,880 L642,880" stroke="#00B74F" marker-end="url(#agN)"/>
+        </g>
+        <!-- vertical platform rail -->
+        <path d="M1150,400 L1150,880" stroke="#00B74F" stroke-width="3" stroke-linecap="round" opacity="0.42"/>
+        <!-- rail into ring core -->
+        <path d="M1150,660 L1365,660" stroke="#00B74F" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 9" marker-end="url(#agN)"/>
+        <!-- ring circle connecting outlying capability icons -->
+        <circle cx="1450" cy="660" r="260" stroke="#00B74F" stroke-width="2.5" opacity="0.55"/>
+        <!-- security ports -->
+        <g fill="#00B74F"><circle cx="844" cy="400" r="5"/><circle cx="926" cy="400" r="5"/><circle cx="844" cy="560" r="5"/><circle cx="926" cy="560" r="5"/><circle cx="844" cy="880" r="5"/><circle cx="926" cy="880" r="5"/></g>
+        <g fill="#005EB8"><circle cx="844" cy="720" r="5"/><circle cx="926" cy="720" r="5"/></g>
+      </svg>
+
+      <!-- ===================== security spine ===================== -->
+      <div style="position:absolute;left:852px;top:302px;width:66px;height:698px;border-radius:33px;background:linear-gradient(180deg,#00c357 0%,#00893c 100%);box-shadow:0 8px 26px rgba(0,137,60,.32);display:flex;align-items:center;justify-content:center;z-index:2;">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--pm-font-heading);font-weight:600;font-size:30px;letter-spacing:.30em;color:#fff;text-transform:uppercase;">Security</span>
+      </div>
+      <div style="position:absolute;left:850px;top:267px;width:70px;height:70px;border-radius:50%;background:#fff;box-shadow:var(--pm-shadow-card);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="shield-check" width="38" height="38"></i></div>
+
+      <!-- ===================== connection labels ===================== -->
+      <div style="position:absolute;left:952px;top:373px;width:196px;text-align:center;font-size:17px;font-weight:500;color:#3f4a43;z-index:4;">Recommendations &amp; insights</div>
+      <div style="position:absolute;left:952px;top:533px;width:196px;text-align:center;font-size:17px;font-weight:500;color:#3f4a43;z-index:4;">Real-time process data</div>
+      <div style="position:absolute;left:952px;top:686px;width:196px;text-align:center;font-size:17px;font-weight:600;color:var(--pm-blue);z-index:4;">Closed-loop control</div>
+      <div style="position:absolute;left:952px;top:853px;width:196px;text-align:center;font-size:17px;font-weight:500;color:#3f4a43;z-index:4;">Analytics data · API</div>
+      <div style="position:absolute;left:290px;top:646px;width:230px;text-align:center;font-size:15px;font-weight:500;color:var(--pm-blue);z-index:4;">Modbus TCP · RS-485 · 4–20 mA</div>
+      <div style="position:absolute;left:648px;top:735px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--pm-blue);z-index:4;">OPTION 1</div>
+      <div style="position:absolute;left:648px;top:600px;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--pm-blue);z-index:4;">OPTION 2</div>
+
+      <!-- ===================== device nodes (col A) ===================== -->
+      <div style="position:absolute;left:150px;top:348px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="hard-hat" width="50" height="50"></i></div>
+      <div style="position:absolute;left:112px;top:462px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;color:var(--pm-fg-lt);z-index:3;">Operator</div>
+
+      <div style="position:absolute;left:150px;top:508px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="database" width="48" height="48"></i></div>
+      <div style="position:absolute;left:102px;top:622px;width:200px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;color:var(--pm-fg-lt);z-index:3;">Historian (SCADA)</div>
+
+      <div style="position:absolute;left:150px;top:668px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="gauge" width="50" height="50"></i></div>
+
+      <div style="position:absolute;left:150px;top:828px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="user-round" width="50" height="50"></i></div>
+      <div style="position:absolute;left:112px;top:942px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;color:var(--pm-fg-lt);z-index:3;">Analyst</div>
+
+      <div style="position:absolute;left:112px;top:782px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;color:var(--pm-fg-lt);z-index:3;">Process Sensors</div>
+
+      <!-- ===================== device nodes (col B) ===================== -->
+      <div style="position:absolute;left:530px;top:348px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="layout-dashboard" width="48" height="48"></i></div>
+      <div style="position:absolute;left:492px;top:462px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;line-height:1.15;color:var(--pm-fg-lt);z-index:3;">ProcessMiner Dashboard</div>
+
+      <div style="position:absolute;left:530px;top:508px;width:104px;height:104px;border-radius:22px;background:var(--pm-blue);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,94,184,.32);z-index:3;color:#fff;"><i data-lucide="server" width="50" height="50"></i></div>
+      <div style="position:absolute;left:492px;top:622px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;line-height:1.15;color:var(--pm-fg-lt);z-index:3;">PMAgent (Windows VM)</div>
+
+      <div style="position:absolute;left:530px;top:668px;width:104px;height:104px;border-radius:50%;background:var(--pm-black);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:3;color:#fff;"><i data-lucide="cpu" width="48" height="48"></i></div>
+      <div style="position:absolute;left:492px;top:782px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;color:var(--pm-fg-lt);z-index:3;">IoT Controller</div>
+
+      <div style="position:absolute;left:530px;top:828px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="network" width="48" height="48"></i></div>
+      <div style="position:absolute;left:492px;top:942px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:20px;color:var(--pm-fg-lt);z-index:3;">ERP Integration</div>
+
+      <!-- ===================== ring capability nodes ===================== -->
+      <!-- center: autonomous closed-loop -->
+      <div style="position:absolute;left:1375px;top:585px;width:150px;height:150px;display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="cog" width="90" height="90"></i></div>
+      <div style="position:absolute;left:1340px;top:746px;width:220px;text-align:center;font-family:var(--pm-font-heading);font-weight:700;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-green-dk);z-index:3;">Autonomous<br>Closed-Loop</div>
+
+      <!-- top: real-time prediction -->
+      <div style="position:absolute;left:1398px;top:348px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="eye" width="50" height="50"></i></div>
+      <div style="position:absolute;left:1355px;top:296px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-fg-lt);z-index:3;">Real-Time Prediction</div>
+
+      <!-- top-right: root cause -->
+      <div style="position:absolute;left:1623px;top:478px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="search-check" width="50" height="50"></i></div>
+      <div style="position:absolute;left:1735px;top:506px;width:178px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-fg-lt);z-index:3;">Root Cause Analysis</div>
+
+      <!-- bottom-right: process monitoring -->
+      <div style="position:absolute;left:1623px;top:738px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="binoculars" width="50" height="50"></i></div>
+      <div style="position:absolute;left:1735px;top:766px;width:178px;text-align:left;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-fg-lt);z-index:3;">Process Monitoring</div>
+
+      <!-- bottom: in-depth analysis -->
+      <div style="position:absolute;left:1398px;top:868px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="bar-chart-3" width="50" height="50"></i></div>
+      <div style="position:absolute;left:1355px;top:962px;width:190px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-fg-lt);z-index:3;">In-Depth Analysis</div>
+
+      <!-- bottom-left: control loop optimization -->
+      <div style="position:absolute;left:1173px;top:738px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="crosshair" width="50" height="50"></i></div>
+      <div style="position:absolute;left:1120px;top:854px;width:210px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-fg-lt);z-index:3;">Control Loop Optimization</div>
+
+      <!-- top-left: actionable recommendations -->
+      <div style="position:absolute;left:1173px;top:478px;width:104px;height:104px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.28);z-index:3;color:#fff;"><i data-lucide="list-checks" width="50" height="50"></i></div>
+      <div style="position:absolute;left:1120px;top:424px;width:210px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--pm-fg-lt);z-index:3;">Actionable Recommendations</div>
+
+      <!-- footer -->
+      <div style="position:absolute;left:0;bottom:0;width:1920px;height:46px;background:linear-gradient(90deg,#005926 0%,#00B74F 60%,#00c357 100%);display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;z-index:6;">
+        <span style="color:#fff;font-size:16px;font-weight:600;letter-spacing:.02em;">processminer.ai</span>
+        <span style="color:rgba(255,255,255,.92);font-size:13px;">© 2026 Confidential and Proprietary to ProcessMiner Inc. All rights reserved.</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="1b" style="position:relative;">
+    <div style="position:absolute;top:-48px;left:0;display:inline-flex;align-items:center;gap:10px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#56564f;">
+      <span style="background:var(--pm-black);color:#fff;padding:4px 12px;border-radius:999px;">1B</span>
+      <span>Dark · Layered Architecture</span>
+    </div>
+
+    <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(135deg,#1A1A1A 0%,#12261a 55%,#005926 140%);">
+
+<sc-if value="{{ showPlatformWatermark }}" hint-placeholder-val="{{ true }}">
+        <img src="assets/logomark-white.png" alt="" style="position:absolute;left:1120px;top:250px;width:520px;height:520px;object-fit:contain;opacity:0.05;z-index:0;">
+      </sc-if>
+
+      <!-- header -->
+      <div style="position:absolute;left:120px;top:78px;font-family:var(--pm-font-heading);font-weight:600;font-size:16px;letter-spacing:.18em;text-transform:uppercase;color:var(--pm-green);z-index:5;">In the Cloud or On-Prem</div>
+      <div style="position:absolute;left:118px;top:104px;font-family:var(--pm-font-display);font-weight:400;font-size:86px;letter-spacing:.02em;color:#fff;text-transform:uppercase;z-index:5;">Agnostic Platform</div>
+      <img src="assets/logomark-white.png" alt="ProcessMiner" style="position:absolute;right:96px;top:64px;width:132px;height:132px;object-fit:contain;z-index:5;">
+
+      <!-- connectors -->
+      <svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;z-index:1;" fill="none">
+        <defs>
+          <marker id="agN2" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" stroke="#00d95f" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="agB2" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8" stroke="#59A9F6" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        </defs>
+        <!-- internal ingest spine -->
+        <path d="M186,542 L186,646" stroke="#00d95f" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1.5 8" opacity="0.7"/>
+        <g stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 9">
+          <path d="M898,400 L636,400" stroke="#00d95f" marker-end="url(#agN2)"/>
+          <path d="M636,560 L898,560" stroke="#00d95f" marker-end="url(#agN2)"/>
+          <path d="M898,720 L636,720" stroke="#00d95f" marker-end="url(#agN2)"/>
+          <path d="M898,880 L636,880" stroke="#ffffff" marker-end="url(#agB2)"/>
+        </g>
+        <filter id="pmGlow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="3.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <!-- glowing green loop connecting the six platform capabilities into the Autonomous Closed-Loop -->
+        <g stroke="#00d95f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.92" filter="url(#pmGlow)">
+          <path d="M1237,646 L1063,646"/>
+          <path d="M1005,588 L1005,522"/>
+          <path d="M1063,464 L1237,464"/>
+          <path d="M1353,464 L1527,464"/>
+          <path d="M1585,522 L1585,588"/>
+          <path d="M1527,646 L1353,646"/>
+        </g>
+      </svg>
+
+      <!-- left card: plant floor -->
+      <div style="position:absolute;left:110px;top:300px;width:520px;height:690px;border-radius:20px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.12);z-index:2;"></div>
+      <div style="position:absolute;left:140px;top:328px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:var(--pm-green);z-index:3;">Plant Floor — OT / On-Prem</div>
+
+      <!-- left rows -->
+      <div style="position:absolute;left:158px;top:390px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="hard-hat" width="28" height="28"></i></div>
+      <div style="position:absolute;left:236px;top:407px;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Operator</div>
+
+      <div style="position:absolute;left:158px;top:478px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="gauge" width="28" height="28"></i></div>
+      <div style="position:absolute;left:236px;top:495px;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Process Sensors</div>
+
+      <div style="position:absolute;left:158px;top:566px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="database" width="26" height="26"></i></div>
+      <div style="position:absolute;left:236px;top:583px;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Historian (SCADA)</div>
+
+      <div style="position:absolute;left:158px;top:654px;width:56px;height:56px;border-radius:14px;background:var(--pm-blue);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="server" width="28" height="28"></i></div>
+      <div style="position:absolute;left:236px;top:671px;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">PMAgent (Windows VM)</div>
+
+      <div style="position:absolute;left:158px;top:742px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.08);border:1.5px solid var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="cpu" width="27" height="27"></i></div>
+      <div style="position:absolute;left:236px;top:759px;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">IoT Controller</div>
+
+      <div style="position:absolute;left:158px;top:830px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="network" width="26" height="26"></i></div>
+      <div style="position:absolute;left:236px;top:847px;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">ERP Integration</div>
+
+      <div style="position:absolute;left:158px;top:918px;width:56px;height:56px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;z-index:3;color:#fff;"><i data-lucide="user-round" width="28" height="28"></i></div>
+      <div style="position:absolute;left:236px;top:935px;font-family:var(--pm-font-body);font-weight:500;font-size:22px;color:#fff;z-index:3;">Analyst</div>
+
+      <!-- security spine -->
+      <div style="position:absolute;left:738px;top:302px;width:64px;height:688px;border-radius:32px;background:linear-gradient(180deg,#00c357 0%,#00893c 100%);box-shadow:0 8px 26px rgba(0,183,79,.34);display:flex;align-items:center;justify-content:center;z-index:2;">
+        <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--pm-font-heading);font-weight:600;font-size:28px;letter-spacing:.30em;color:#fff;text-transform:uppercase;">Security</span>
+      </div>
+      <div style="position:absolute;left:736px;top:302px;width:68px;height:68px;border-radius:50%;background:#fff;box-shadow:var(--pm-shadow-card);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--pm-green);"><i data-lucide="shield-check" width="36" height="36"></i></div>
+
+      <!-- crossing labels -->
+      <div style="position:absolute;left:640px;top:366px;width:262px;text-align:center;z-index:4;"><span style="background:rgba(12,20,14,.92);padding:5px 12px;border-radius:999px;font-size:15px;font-weight:600;color:#d9f6e5;">Recommendations &amp; insights</span></div>
+      <div style="position:absolute;left:812px;top:522px;width:88px;text-align:center;z-index:4;"><span style="display:inline-block;background:rgba(12,20,14,.92);padding:5px 8px;border-radius:12px;font-size:12.5px;line-height:1.25;font-weight:600;color:#d9f6e5;">Real-time process data</span></div>
+      <div style="position:absolute;left:634px;top:682px;width:88px;text-align:center;z-index:4;"><span style="display:inline-block;background:rgba(12,20,14,.92);padding:5px 8px;border-radius:12px;font-size:12.5px;line-height:1.25;font-weight:600;color:#d9f6e5;">Analytics data · API</span></div>
+      <div style="position:absolute;left:640px;top:846px;width:262px;text-align:center;z-index:4;"><span style="background:rgba(12,20,14,.92);padding:5px 12px;border-radius:999px;font-size:15px;font-weight:700;color:#ffffff;">Closed-loop control</span></div>
+
+      <!-- right card: platform -->
+      <div style="position:absolute;left:906px;top:300px;width:874px;height:690px;border-radius:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);z-index:2;"></div>
+      <div style="position:absolute;left:938px;top:328px;font-family:var(--pm-font-heading);font-weight:600;font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:var(--pm-green);z-index:3;">ProcessMiner Platform — Cloud or On-Prem</div>
+
+      <!-- capability grid -->
+      <div style="position:absolute;left:955px;top:414px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="eye" width="48" height="48"></i></div>
+      <div style="position:absolute;left:915px;top:522px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Real-Time Prediction</div>
+
+      <div style="position:absolute;left:1245px;top:414px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="search-check" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1205px;top:522px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Root Cause Analysis</div>
+
+      <div style="position:absolute;left:1535px;top:414px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="binoculars" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1495px;top:522px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Process Monitoring</div>
+
+      <div style="position:absolute;left:955px;top:596px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="bar-chart-3" width="48" height="48"></i></div>
+      <div style="position:absolute;left:915px;top:704px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">In-Depth Analysis</div>
+
+      <div style="position:absolute;left:1245px;top:596px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="crosshair" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1205px;top:704px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Control Loop Optimization</div>
+
+      <div style="position:absolute;left:1535px;top:596px;width:100px;height:100px;border-radius:50%;background:var(--pm-green);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,183,79,.3);z-index:3;color:#fff;"><i data-lucide="list-checks" width="48" height="48"></i></div>
+      <div style="position:absolute;left:1495px;top:704px;width:180px;text-align:center;font-family:var(--pm-font-heading);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff;z-index:3;">Actionable Recommendations</div>
+
+      <!-- autonomous closed-loop hero -->
+      <div style="position:absolute;left:938px;top:812px;width:810px;height:120px;border-radius:16px;background:linear-gradient(135deg,#00B74F 0%,#06302C 120%);display:flex;align-items:center;gap:28px;padding:0 36px;box-sizing:border-box;z-index:3;box-shadow:0 8px 24px rgba(0,89,38,.4);">
+        <div style="width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex:none;color:#fff;"><i data-lucide="cog" width="42" height="42"></i></div>
+        <div>
+          <div style="font-family:var(--pm-font-heading);font-weight:700;font-size:26px;letter-spacing:.05em;text-transform:uppercase;color:#fff;">Autonomous Closed-Loop</div>
+          <div style="font-family:var(--pm-font-body);font-weight:400;font-size:17px;color:rgba(255,255,255,.85);margin-top:4px;">Sense → predict → recommend → act, continuously</div>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div style="position:absolute;left:0;bottom:0;width:1920px;height:46px;background:linear-gradient(90deg,#005926 0%,#00B74F 60%,#00c357 100%);display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;z-index:6;">
+        <span style="color:#fff;font-size:16px;font-weight:600;letter-spacing:.02em;">processminer.ai</span>
+        <span style="color:rgba(255,255,255,.92);font-size:13px;">© 2026 Confidential and Proprietary to ProcessMiner Inc. All rights reserved.</span>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showPlatformWatermark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Dark · Layered Architecture&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { showPlatformWatermark: this.props.showPlatformWatermark ?? true };
+  }
+  componentDidMount() { this._icons(0); }
+  componentDidUpdate() { this._icons(0); }
+  _icons(tries) {
+    if (window.lucide && window.lucide.createIcons) {
+      try { window.lucide.createIcons(); } catch (e) {}
+    } else if (tries < 40) {
+      setTimeout(() => this._icons(tries + 1), 150);
+    }
+  }
+}
+</script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "Agnostic Platform";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…}. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: ≥2 visible non-fixed children, each with authored px width
+  // AND height, all within ±2px of each other. Off unless the page opts in
+  // via data-om-multi-frame on the stop element — guards against card grids
+  // and pricing tables that match the geometry but aren't separate canvases.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var cands = [];
+    for (var k = 0; k < el.children.length; k++) {
+      var ch = el.children[k];
+      var cs; try { cs = getComputedStyle(ch); } catch (e) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+      var rc = rectOf(ch);
+      if (rc.width < 2 || rc.height < 2) continue;
+      if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+      cands.push(rc);
+    }
+    if (cands.length >= 2) {
+      var w0 = cands[0].width, h0 = cands[0].height, ok = true;
+      for (var q = 1; q < cands.length; q++)
+        if (Math.abs(cands[q].width - w0) > 2 || Math.abs(cands[q].height - h0) > 2) ok = false;
+      if (ok) return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (__m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>
